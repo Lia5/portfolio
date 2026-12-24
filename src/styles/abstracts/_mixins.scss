@@ -1,0 +1,45 @@
+// Card look shared by skill, project, site, fact and education cards.
+@mixin surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+// Removes default list styling.
+@mixin list-reset {
+  padding: 0;
+  list-style: none;
+}
+
+// Equal-width grid columns that never overflow.
+@mixin columns($count) {
+  grid-template-columns: repeat($count, minmax(0, 1fr));
+}
+
+// Small monospace label text.
+@mixin mono($size: 0.85rem) {
+  font-family: var(--mono);
+  font-size: $size;
+}
+
+// Screenshot cover used in project and site cards.
+@mixin cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--border);
+}
+
+// Accent-colored bullet list with muted text.
+@mixin bullet-list {
+  padding-left: 1.1em;
+  color: var(--muted);
+
+  li {
+    margin-bottom: 6px;
+
+    &::marker { color: var(--accent); }
+  }
+}

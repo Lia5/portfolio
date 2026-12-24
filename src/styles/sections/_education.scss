@@ -1,0 +1,22 @@
+@use "../abstracts" as *;
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+
+  @include up(md) { @include columns(2); }
+}
+
+.edu-card {
+  @include surface;
+  padding: 24px;
+
+  ul {
+    @include bullet-list;
+    margin: 0 0 20px;
+    font-size: 0.95rem;
+
+    &:last-child { margin-bottom: 0; }
+  }
+}

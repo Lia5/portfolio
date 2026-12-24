@@ -1,0 +1,25 @@
+@use "../abstracts" as *;
+
+.tags {
+  @include list-reset;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+
+  li {
+    padding: 5px 12px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+}
+
+.tags-sm {
+  margin-top: 14px;
+
+  li { @include mono(0.78rem); padding: 3px 10px; font-weight: 500; }
+}

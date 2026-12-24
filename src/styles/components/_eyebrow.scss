@@ -1,0 +1,29 @@
+@use "../abstracts" as *;
+
+.eyebrow {
+  @include mono;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.status-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 var(--accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(66, 184, 131, .6); }
+  70% { box-shadow: 0 0 0 8px rgba(66, 184, 131, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(66, 184, 131, 0); }
+}

@@ -1,0 +1,31 @@
+@use "../abstracts" as *;
+
+// Work-history timeline. Not in index.html right now — markup to bring it back:
+// <ol class="timeline"><li class="job"><div class="job-meta">…</div><div class="job-body">…</div></li></ol>
+
+.timeline { @include list-reset; margin: 40px 0 0; }
+
+.job {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+
+  &:last-child { border-bottom: 1px solid var(--border); }
+
+  @include up(md) {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+.job-meta { display: flex; flex-direction: column; gap: 4px; }
+.job-date { @include mono; color: var(--accent); }
+.job-company { font-weight: 700; }
+
+.job-body {
+  h3 { margin-bottom: 10px; }
+
+  ul:not(.tags) { @include bullet-list; margin: 0; }
+}

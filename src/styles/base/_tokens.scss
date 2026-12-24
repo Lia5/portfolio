@@ -1,0 +1,37 @@
+// Design tokens as CSS custom properties (dark by default, light via system preference).
+:root {
+  --bg: #0f1115;
+  --bg-alt: #151821;
+  --surface: #1b1f2a;
+  --surface-hover: #222737;
+  --border: #2a2f3d;
+  --text: #e8eaf0;
+  --muted: #9aa1b2;
+  --accent: #42b883;
+  --accent-2: #61dafb;
+  --accent-soft: rgba(66, 184, 131, 0.12);
+  --btn-bg: #178556;
+  --btn-bg-hover: #10663f;
+  --radius: 14px;
+  --container: 1120px;
+  --header-h: 68px;
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #fafbfc;
+    --bg-alt: #f1f3f7;
+    --surface: #ffffff;
+    --surface-hover: #f6f8fb;
+    --border: #e1e5ec;
+    --text: #14171f;
+    --muted: #5b6375;
+    --accent: #1f9d68;
+    --accent-2: #0b84b5;
+    --accent-soft: rgba(31, 157, 104, 0.1);
+    color-scheme: light;
+  }
+}

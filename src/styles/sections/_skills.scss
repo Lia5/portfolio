@@ -1,0 +1,19 @@
+@use "../abstracts" as *;
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 40px;
+
+  @include up(md) { @include columns(2); }
+  @include up(xl) { @include columns(3); }
+}
+
+.skill-card {
+  @include surface;
+  padding: 24px;
+  transition: border-color .2s ease, transform .2s ease;
+
+  &:hover { border-color: var(--accent); transform: translateY(-3px); }
+}

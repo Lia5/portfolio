@@ -1,0 +1,22 @@
+// Entry point. Order matters: base → layout → components → sections.
+// New block? Create a partial in the matching folder and add it here.
+
+@use "base/tokens";
+@use "base/base";
+@use "base/utilities";
+
+@use "layout/header";
+@use "layout/section";
+@use "layout/footer";
+
+@use "components/button";
+@use "components/tags";
+@use "components/eyebrow";
+
+@use "sections/hero";
+@use "sections/about";
+@use "sections/skills";
+@use "sections/experience";
+@use "sections/projects";
+@use "sections/education";
+@use "sections/contact";

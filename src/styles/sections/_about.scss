@@ -1,0 +1,28 @@
+@use "../abstracts" as *;
+
+.prose p { color: var(--muted); }
+
+.facts {
+  @include list-reset;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 28px 0 0;
+
+  @include up(sm) { @include columns(2); }
+
+  li {
+    @include surface;
+    padding: 14px 16px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  span {
+    @include mono(0.8rem);
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+}

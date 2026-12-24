@@ -1,0 +1,30 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 0.8em 1.4em;
+  border: 1px solid var(--btn-bg);
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+
+  &:hover {
+    text-decoration: none;
+    background: var(--btn-bg-hover);
+    border-color: var(--btn-bg-hover);
+  }
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+
+  &:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+}
+
+.btn-small { padding: 0.5em 1.1em; font-size: 0.875rem; }

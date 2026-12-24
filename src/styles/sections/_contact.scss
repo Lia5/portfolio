@@ -1,0 +1,28 @@
+@use "../abstracts" as *;
+
+.contact {
+  background: var(--bg-alt);
+  text-align: center;
+
+  .lead { margin-inline: auto; }
+}
+
+.contact-inner { max-width: 760px; }
+
+.contact-list {
+  @include list-reset;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 40px;
+  margin: 48px 0 0;
+
+  li { font-weight: 600; }
+
+  span {
+    @include mono(0.8rem);
+    display: block;
+    font-weight: 400;
+    color: var(--muted);
+  }
+}

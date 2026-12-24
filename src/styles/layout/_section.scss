@@ -1,0 +1,26 @@
+@use "../abstracts" as *;
+
+.section { padding-block: clamp(64px, 9vw, 112px); }
+.section-alt { background: var(--bg-alt); }
+
+.section-label {
+  @include mono;
+  margin-bottom: 12px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.subheading { margin-top: 64px; font-size: 1.4rem; }
+
+// Heading on the left, content on the right
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+
+  @include up(lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 48px;
+  }
+}
