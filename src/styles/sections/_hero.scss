@@ -17,7 +17,14 @@
     pointer-events: none;
   }
 
-  h1 { max-width: 16ch; }
+  h1 {
+    max-width: 16ch;
+    // Even line lengths instead of one short last line.
+    text-wrap: balance;
+
+    // Ukrainian words are longer: a wider heading keeps it to four lines on desktop.
+    &:lang(uk) { max-width: 22ch; }
+  }
 }
 
 .hero-inner { position: relative; }

@@ -1,14 +1,14 @@
 {
   "meta": {
     "title": "Case studies — Olena Portna, Frontend Developer",
-    "description": "Fourteen case studies from SaaS products and WordPress projects: the problem, what I did and the result. Vue 3, TypeScript, React, payments, CI/CD, security and accessibility.",
+    "description": "Fifteen case studies from SaaS products and WordPress projects: the problem, what I did and the result. Vue 3, TypeScript, React, payments, CI/CD, security and accessibility.",
     "ogTitle": "Case studies — Olena Portna",
     "ogDescription": "Real problems from SaaS products and WordPress projects, and how I solved them."
   },
   "hero": {
     "eyebrow": "Case studies · 2022–2026",
     "title": "Real problems, and <span class=\"accent\">how I solved them</span>",
-    "lead": "Fourteen cases from three SaaS products and a line of WordPress projects. Each one states the problem, what I did and what changed. The figures come from the repositories: files, lines, steps and measured server responses.",
+    "lead": "Fifteen cases from three SaaS products and a line of WordPress projects. Each one states the problem, what I did and what changed. The figures come from the repositories: files, lines, steps and measured server responses.",
     "navLabel": "Sections on this page"
   },
   "product": {
@@ -97,7 +97,7 @@
       {
         "id": "case-05",
         "type": "Case 05 · Two B2C subscription products · Component design",
-        "title": "A report system where each new report costs a fraction of the first",
+        "title": "Interactive reports built from reusable blocks",
         "intro": "Test results were delivered as a file to download. The products needed interactive reports in the account area, with a different structure for every test type.",
         "stats": [
           { "value": "8", "label": "report types across two products" },
@@ -111,7 +111,7 @@
           "<strong>Waiting states.</strong> Polling of the generation status with a timeout, a “report is being prepared” page and error handling.",
           "<strong>Print with CSS only.</strong> A4 format, sizes in points, control of page breaks. Saving to PDF works through the browser, with no server-side generation."
         ],
-        "result": "The first report took 87 files and about 3,600 lines. The fifth took 4 files and about 560.",
+        "result": "A new report type is now assembled from existing blocks: the first took 87 files and about 3,600 lines of code, the fifth only 4 files and about 560 lines.",
         "tags": ["Vue 3", "TypeScript", "SCSS", "Print CSS", "SVG charts"]
       },
       {
@@ -210,22 +210,22 @@
     "cases": [
       {
         "id": "case-10",
-        "type": "Case 10 · Agency starter · PHP · Performance",
-        "title": "A full-page cache that replaced a commercial plugin",
-        "intro": "The sites run in two environments, containers and ordinary shared hosting. The commercial cache plugin needed a licence, separate updates and configuration on every site. The team needed a cache that travels with the starter and works wherever there is PHP and a writable directory.",
+        "type": "Case 10 · Agency starter · WordPress core · Debugging",
+        "title": "Block styles that vanished from the editor after a WordPress update",
+        "intro": "After a WordPress update and the move of the blocks to <code>apiVersion: 3</code>, the block editor began to render its canvas inside an iframe. The theme's design tokens disappeared there: blocks were shown in a serif font and without colours, every editor screen logged 404 errors, and each page on the frontend carried about 9 KB of core inline styles nobody needed.",
         "stats": [
-          { "value": "≈3,000", "label": "lines of PHP and documentation" },
-          { "value": "2", "label": "environments: containers and shared hosting" },
-          { "value": "0", "label": "paid cache licences left in the projects" }
+          { "value": "≈9 KB", "label": "of inline CSS removed from every page" },
+          { "value": "0", "label": "404 errors left on editor screens" },
+          { "value": "2", "label": "dead-end approaches documented, with the reasons" }
         ],
         "points": [
-          "<strong>Guests only.</strong> Logged-in users, the cart, checkout, the account, search and any response that sets a cookie are always served live.",
-          "<strong>Aware of the shop.</strong> A stock change clears only that product's pages. A price change clears everything, because a stale price in a shop is a legal risk.",
-          "<strong>Built for load.</strong> Compressed entries, <code>ETag</code> and <code>304</code> responses, protection against a cache stampede, marketing parameters ignored in the cache key, and warm-up in small steps.",
-          "<strong>Safe to write to disk.</strong> File names come only from a hash, the store is unreachable over HTTP, and nothing written is ever executed."
+          "<strong>The cause was in core code.</strong> The function that collects assets for the iframe prints the styles itself, and at that moment the theme's Vite integration intercepted the <code>&lt;link&gt;</code> and moved it to the parent document. In dev mode the styles arrived as a JS module, which does not run when inserted through <code>innerHTML</code>.",
+          "<strong>The right hook gives the right cascade.</strong> Styles are now attached through <code>enqueue_block_assets</code> with the earliest priority, the only way to get theme tokens before block styles.",
+          "<strong>Global styles removed completely.</strong> Core registers them on two hooks, and in newer versions the real stylesheet is printed in the footer. Removing one hook only removed a placeholder, so I removed both.",
+          "<strong>A clean editor.</strong> All blocks were moved to the current block API, empty build entries are unregistered instead of returning a raw URL, and font preloading takes its URL from the active mode, so nothing is loaded twice."
         ],
-        "result": "A cached page is served before the theme and plugins load. The paid dependency was removed from all projects, and the engine became a separate plugin for sites outside the starter.",
-        "tags": ["PHP 8", "WordPress", "WooCommerce", "WPML", "nginx", "Apache"]
+        "result": "The editor shows blocks exactly as the frontend does, so content editors see the real result while they work. Every page lost about 9 KB of inline CSS, and the editor screens load without errors.",
+        "tags": ["PHP 8", "WordPress", "Gutenberg", "Vite", "CSS"]
       },
       {
         "id": "case-11",
@@ -243,7 +243,7 @@
           "<strong>rsync.</strong> It compares size and time, saw a match and skipped the manifest, while faithfully deleting the CSS the old manifest referred to.",
           "<strong>The fix and the record.</strong> File times are now restored only for files tracked at present. I wrote the cause into a code comment and into the deploy documentation."
         ],
-        "result": "The whole class of error is closed: generated files are always uploaded. The next engineer with the same symptom will find the cause in the documentation.",
+        "result": "The whole class of error is closed: generated files are always uploaded.",
         "tags": ["GitHub Actions", "rsync / SSH", "Git", "Vite", "Shell"]
       },
       {
@@ -258,11 +258,11 @@
         ],
         "points": [
           "<strong>What the requests showed.</strong> PHP files under the content directory were executed, a server returned PHP source as plain text for some paths, an existing upload rule was dead because of how the web server orders its rules, and the security headers depended on a variable that did not exist on the hosting.",
-          "<strong>Rules by extension, not by a list of paths.</strong> A newly mounted directory cannot become a new leak.",
+          "<strong>Rules by file extension, not by a list of directories.</strong> The block applies to PHP files in any content folder, so a new directory is protected automatically, even if nobody adds a rule for it.",
           "<strong>Every protection has a test.</strong> A canary file makes the upload rule checkable with a single request, and line endings are pinned so that a rule file is never silently ignored.",
           "<strong>Development servers closed.</strong> All of them sit behind authentication, and a deploy fails if the password is not set instead of publishing the site without it."
         ],
-        "result": "Each gap is closed and can be re-verified in seconds. The rules are written down for the team, with a table of things that look like security but are not.",
+        "result": "Each gap is closed and can be re-verified in seconds. The rules are written down for the team, along with a list of settings that only look like protection but do not actually work.",
         "tags": ["nginx", "Apache", "Traefik", "WordPress", "Security"]
       },
       {
@@ -298,6 +298,25 @@
         ],
         "result": "Routing no longer depends on which plugin rebuilt the rules, the cache stays fully on, and the client manages the map without a developer.",
         "tags": ["PHP 8", "WordPress", "Rewrite rules", "ACF Pro", "Vanilla JS"]
+      },
+      {
+        "id": "case-15",
+        "type": "Case 15 · Agency starter · Technical SEO · Architecture",
+        "title": "Schema.org structured data that works under two SEO plugins",
+        "intro": "The theme's structured data layer was tied to the Yoast graph. Sites that ran the agency's own SEO plugin instead printed none of the theme's schema, so search engines saw no structured data from the theme at all.",
+        "stats": [
+          { "value": "2", "label": "SEO plugins served by one set of generators" },
+          { "value": "16", "label": "files in the change" },
+          { "value": "0", "label": "errors in the validator and the Rich Results Test" }
+        ],
+        "points": [
+          "<strong>One manager for any context.</strong> I decoupled the schema manager from Yoast: a single list of generators and one method that accepts any context object.",
+          "<strong>An adapter for the second plugin.</strong> The core of the graph (WebSite, WebPage, BreadcrumbList, the organization) stays in the plugin's own graph, and every other entity gets its own JSON-LD script. The loader connects exactly one adapter, never both.",
+          "<strong>Built around how Google really reads it.</strong> An <code>@id</code> is resolved only within one script, and a LocalBusiness subtype on its own is rejected as the hiring organization. So each section script carries the organization's identity inline, with the <code>Organization</code> type first.",
+          "<strong>Two bugs fixed on the way.</strong> <code>inLanguage</code> in JobPosting and <code>mainEntityOfPage</code> in Article were wrong in the existing generators."
+        ],
+        "result": "The same set of generators works under both SEO plugins without duplicated code. The project validator reports no errors, the Rich Results Test passes for job postings, and sites on Yoast behave as before.",
+        "tags": ["PHP 8", "WordPress", "Schema.org", "JSON-LD", "Yoast SEO"]
       }
     ]
   },
@@ -308,7 +327,7 @@
     "cards": [
       {
         "title": "Configuration instead of copies",
-        "text": "Funnels, reports, form statuses, prices. When I see the same thing built for the third time, I replace the copies with one source of truth, and the next unit costs several times less."
+        "text": "Funnels, reports, form statuses, prices. When I see the same thing built for the third time, I replace the copies with one source of truth, and each new funnel or report then takes several times less work to add."
       },
       {
         "title": "The cause, not the symptom",
@@ -320,7 +339,7 @@
       },
       {
         "title": "Thinking about failure first",
-        "text": "What happens mid-deploy, when the report is not ready, when the timer ends, when a secret is empty in a scheduled run. I design the waiting, error and retry states together with the happy path."
+        "text": "What happens mid-deploy, when the report is not ready, when the timer ends, when a scheduled job starts without the password or token it needs. I design the waiting, error and retry states together with the happy path."
       },
       {
         "title": "Breadth when the task needs it",
@@ -328,7 +347,7 @@
       },
       {
         "title": "Leaving things cleaner",
-        "text": "I remove dead code and losing A/B variants, close the regressions my own large changes cause, and write the rule down so that the same mistake is not made twice."
+        "text": "I remove dead code and losing A/B variants, close the regressions my own large changes cause, and document what I learned, so the team does not repeat the same mistakes."
       }
     ]
   },

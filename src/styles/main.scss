@@ -1,6 +1,10 @@
 // Entry point. Order matters: base → layout → components → sections.
 // New block? Create a partial in the matching folder and add it here.
 
+// Self-hosted fonts (Latin + Cyrillic), bundled by Vite: no request to Google Fonts.
+@use "@fontsource-variable/manrope/index.css" as manrope;
+@use "@fontsource-variable/jetbrains-mono/index.css" as jetbrains-mono;
+
 @use "base/tokens";
 @use "base/base";
 @use "base/utilities";

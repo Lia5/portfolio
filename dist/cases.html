@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Case studies — Olena Portna, Frontend Developer</title>
-  <meta name="description" content="Fourteen case studies from SaaS products and WordPress projects: the problem, what I did and the result. Vue 3, TypeScript, React, payments, CI/CD, security and accessibility.">
+  <meta name="description" content="Fifteen case studies from SaaS products and WordPress projects: the problem, what I did and the result. Vue 3, TypeScript, React, payments, CI/CD, security and accessibility.">
   <meta name="author" content="Olena Portna">
   <link rel="canonical" href="https://lia5.github.io/portfolio/cases.html">
   <link rel="alternate" hreflang="en" href="https://lia5.github.io/portfolio/cases.html">
@@ -17,11 +17,8 @@
   <meta property="og:url" content="https://lia5.github.io/portfolio/cases.html">
   <meta name="theme-color" content="#0f1115">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23178556'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23ffffff'%3EOP%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-  <script type="module" crossorigin src="./assets/main-BTBt_vA1.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-6GuzVwd_.css">
+  <script type="module" crossorigin src="./assets/main-Dhm11jFS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-ClEb-7On.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -58,11 +55,11 @@
       <div class="container hero-inner">
         <p class="eyebrow">Case studies · 2022–2026</p>
         <h1>Real problems, and <span class="accent">how I solved them</span></h1>
-        <p class="lead">Fourteen cases from three SaaS products and a line of WordPress projects. Each one states the problem, what I did and what changed. The figures come from the repositories: files, lines, steps and measured server responses.</p>
+        <p class="lead">Fifteen cases from three SaaS products and a line of WordPress projects. Each one states the problem, what I did and what changed. The figures come from the repositories: files, lines, steps and measured server responses.</p>
         <ul class="case-nav" aria-label="Sections on this page">
           <li><a href="#product">Product frontend <span>7</span></a></li>
           <li><a href="#fullstack">Full-stack &amp; build <span>2</span></a></li>
-          <li><a href="#wordpress">WordPress &amp; infrastructure <span>5</span></a></li>
+          <li><a href="#wordpress">WordPress &amp; infrastructure <span>6</span></a></li>
           <li><a href="#approach">How I work</a></li>
         </ul>
       </div>
@@ -150,7 +147,7 @@
           </article>
           <article class="case-card" id="case-05">
             <p class="case-type">Case 05 · Two B2C subscription products · Component design</p>
-            <h3>A report system where each new report costs a fraction of the first</h3>
+            <h3>Interactive reports built from reusable blocks</h3>
             <p>Test results were delivered as a file to download. The products needed interactive reports in the account area, with a different structure for every test type.</p>
             <ul class="case-stats">
               <li><strong>8</strong><span>report types across two products</span></li>
@@ -164,7 +161,7 @@
               <li><strong>Waiting states.</strong> Polling of the generation status with a timeout, a “report is being prepared” page and error handling.</li>
               <li><strong>Print with CSS only.</strong> A4 format, sizes in points, control of page breaks. Saving to PDF works through the browser, with no server-side generation.</li>
             </ul>
-            <p class="case-result"><span>Result</span>The first report took 87 files and about 3,600 lines. The fifth took 4 files and about 560.</p>
+            <p class="case-result"><span>Result</span>A new report type is now assembled from existing blocks: the first took 87 files and about 3,600 lines of code, the fifth only 4 files and about 560 lines.</p>
             <ul class="tags tags-sm"><li>Vue 3</li><li>TypeScript</li><li>SCSS</li><li>Print CSS</li><li>SVG charts</li></ul>
           </article>
           <article class="case-card" id="case-06">
@@ -264,22 +261,22 @@
 
         <div class="cases-grid">
           <article class="case-card" id="case-10">
-            <p class="case-type">Case 10 · Agency starter · PHP · Performance</p>
-            <h3>A full-page cache that replaced a commercial plugin</h3>
-            <p>The sites run in two environments, containers and ordinary shared hosting. The commercial cache plugin needed a licence, separate updates and configuration on every site. The team needed a cache that travels with the starter and works wherever there is PHP and a writable directory.</p>
+            <p class="case-type">Case 10 · Agency starter · WordPress core · Debugging</p>
+            <h3>Block styles that vanished from the editor after a WordPress update</h3>
+            <p>After a WordPress update and the move of the blocks to <code>apiVersion: 3</code>, the block editor began to render its canvas inside an iframe. The theme's design tokens disappeared there: blocks were shown in a serif font and without colours, every editor screen logged 404 errors, and each page on the frontend carried about 9 KB of core inline styles nobody needed.</p>
             <ul class="case-stats">
-              <li><strong>≈3,000</strong><span>lines of PHP and documentation</span></li>
-              <li><strong>2</strong><span>environments: containers and shared hosting</span></li>
-              <li><strong>0</strong><span>paid cache licences left in the projects</span></li>
+              <li><strong>≈9 KB</strong><span>of inline CSS removed from every page</span></li>
+              <li><strong>0</strong><span>404 errors left on editor screens</span></li>
+              <li><strong>2</strong><span>dead-end approaches documented, with the reasons</span></li>
             </ul>
             <ul class="case-list">
-              <li><strong>Guests only.</strong> Logged-in users, the cart, checkout, the account, search and any response that sets a cookie are always served live.</li>
-              <li><strong>Aware of the shop.</strong> A stock change clears only that product's pages. A price change clears everything, because a stale price in a shop is a legal risk.</li>
-              <li><strong>Built for load.</strong> Compressed entries, <code>ETag</code> and <code>304</code> responses, protection against a cache stampede, marketing parameters ignored in the cache key, and warm-up in small steps.</li>
-              <li><strong>Safe to write to disk.</strong> File names come only from a hash, the store is unreachable over HTTP, and nothing written is ever executed.</li>
+              <li><strong>The cause was in core code.</strong> The function that collects assets for the iframe prints the styles itself, and at that moment the theme's Vite integration intercepted the <code>&lt;link&gt;</code> and moved it to the parent document. In dev mode the styles arrived as a JS module, which does not run when inserted through <code>innerHTML</code>.</li>
+              <li><strong>The right hook gives the right cascade.</strong> Styles are now attached through <code>enqueue_block_assets</code> with the earliest priority, the only way to get theme tokens before block styles.</li>
+              <li><strong>Global styles removed completely.</strong> Core registers them on two hooks, and in newer versions the real stylesheet is printed in the footer. Removing one hook only removed a placeholder, so I removed both.</li>
+              <li><strong>A clean editor.</strong> All blocks were moved to the current block API, empty build entries are unregistered instead of returning a raw URL, and font preloading takes its URL from the active mode, so nothing is loaded twice.</li>
             </ul>
-            <p class="case-result"><span>Result</span>A cached page is served before the theme and plugins load. The paid dependency was removed from all projects, and the engine became a separate plugin for sites outside the starter.</p>
-            <ul class="tags tags-sm"><li>PHP 8</li><li>WordPress</li><li>WooCommerce</li><li>WPML</li><li>nginx</li><li>Apache</li></ul>
+            <p class="case-result"><span>Result</span>The editor shows blocks exactly as the frontend does, so content editors see the real result while they work. Every page lost about 9 KB of inline CSS, and the editor screens load without errors.</p>
+            <ul class="tags tags-sm"><li>PHP 8</li><li>WordPress</li><li>Gutenberg</li><li>Vite</li><li>CSS</li></ul>
           </article>
           <article class="case-card" id="case-11">
             <p class="case-type">Case 11 · Client site · CI/CD · Debugging</p>
@@ -296,7 +293,7 @@
               <li><strong>rsync.</strong> It compares size and time, saw a match and skipped the manifest, while faithfully deleting the CSS the old manifest referred to.</li>
               <li><strong>The fix and the record.</strong> File times are now restored only for files tracked at present. I wrote the cause into a code comment and into the deploy documentation.</li>
             </ul>
-            <p class="case-result"><span>Result</span>The whole class of error is closed: generated files are always uploaded. The next engineer with the same symptom will find the cause in the documentation.</p>
+            <p class="case-result"><span>Result</span>The whole class of error is closed: generated files are always uploaded.</p>
             <ul class="tags tags-sm"><li>GitHub Actions</li><li>rsync / SSH</li><li>Git</li><li>Vite</li><li>Shell</li></ul>
           </article>
           <article class="case-card" id="case-12">
@@ -310,11 +307,11 @@
             </ul>
             <ul class="case-list">
               <li><strong>What the requests showed.</strong> PHP files under the content directory were executed, a server returned PHP source as plain text for some paths, an existing upload rule was dead because of how the web server orders its rules, and the security headers depended on a variable that did not exist on the hosting.</li>
-              <li><strong>Rules by extension, not by a list of paths.</strong> A newly mounted directory cannot become a new leak.</li>
+              <li><strong>Rules by file extension, not by a list of directories.</strong> The block applies to PHP files in any content folder, so a new directory is protected automatically, even if nobody adds a rule for it.</li>
               <li><strong>Every protection has a test.</strong> A canary file makes the upload rule checkable with a single request, and line endings are pinned so that a rule file is never silently ignored.</li>
               <li><strong>Development servers closed.</strong> All of them sit behind authentication, and a deploy fails if the password is not set instead of publishing the site without it.</li>
             </ul>
-            <p class="case-result"><span>Result</span>Each gap is closed and can be re-verified in seconds. The rules are written down for the team, with a table of things that look like security but are not.</p>
+            <p class="case-result"><span>Result</span>Each gap is closed and can be re-verified in seconds. The rules are written down for the team, along with a list of settings that only look like protection but do not actually work.</p>
             <ul class="tags tags-sm"><li>nginx</li><li>Apache</li><li>Traefik</li><li>WordPress</li><li>Security</li></ul>
           </article>
           <article class="case-card" id="case-13">
@@ -348,6 +345,24 @@
             <p class="case-result"><span>Result</span>Routing no longer depends on which plugin rebuilt the rules, the cache stays fully on, and the client manages the map without a developer.</p>
             <ul class="tags tags-sm"><li>PHP 8</li><li>WordPress</li><li>Rewrite rules</li><li>ACF Pro</li><li>Vanilla JS</li></ul>
           </article>
+          <article class="case-card" id="case-15">
+            <p class="case-type">Case 15 · Agency starter · Technical SEO · Architecture</p>
+            <h3>Schema.org structured data that works under two SEO plugins</h3>
+            <p>The theme's structured data layer was tied to the Yoast graph. Sites that ran the agency's own SEO plugin instead printed none of the theme's schema, so search engines saw no structured data from the theme at all.</p>
+            <ul class="case-stats">
+              <li><strong>2</strong><span>SEO plugins served by one set of generators</span></li>
+              <li><strong>16</strong><span>files in the change</span></li>
+              <li><strong>0</strong><span>errors in the validator and the Rich Results Test</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>One manager for any context.</strong> I decoupled the schema manager from Yoast: a single list of generators and one method that accepts any context object.</li>
+              <li><strong>An adapter for the second plugin.</strong> The core of the graph (WebSite, WebPage, BreadcrumbList, the organization) stays in the plugin's own graph, and every other entity gets its own JSON-LD script. The loader connects exactly one adapter, never both.</li>
+              <li><strong>Built around how Google really reads it.</strong> An <code>@id</code> is resolved only within one script, and a LocalBusiness subtype on its own is rejected as the hiring organization. So each section script carries the organization's identity inline, with the <code>Organization</code> type first.</li>
+              <li><strong>Two bugs fixed on the way.</strong> <code>inLanguage</code> in JobPosting and <code>mainEntityOfPage</code> in Article were wrong in the existing generators.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>The same set of generators works under both SEO plugins without duplicated code. The project validator reports no errors, the Rich Results Test passes for job postings, and sites on Yoast behave as before.</p>
+            <ul class="tags tags-sm"><li>PHP 8</li><li>WordPress</li><li>Schema.org</li><li>JSON-LD</li><li>Yoast SEO</li></ul>
+          </article>
         </div>
       </div>
     </section>
@@ -359,7 +374,7 @@
         <div class="approach-grid">
           <article class="approach-card">
             <h3>Configuration instead of copies</h3>
-            <p>Funnels, reports, form statuses, prices. When I see the same thing built for the third time, I replace the copies with one source of truth, and the next unit costs several times less.</p>
+            <p>Funnels, reports, form statuses, prices. When I see the same thing built for the third time, I replace the copies with one source of truth, and each new funnel or report then takes several times less work to add.</p>
           </article>
           <article class="approach-card">
             <h3>The cause, not the symptom</h3>
@@ -371,7 +386,7 @@
           </article>
           <article class="approach-card">
             <h3>Thinking about failure first</h3>
-            <p>What happens mid-deploy, when the report is not ready, when the timer ends, when a secret is empty in a scheduled run. I design the waiting, error and retry states together with the happy path.</p>
+            <p>What happens mid-deploy, when the report is not ready, when the timer ends, when a scheduled job starts without the password or token it needs. I design the waiting, error and retry states together with the happy path.</p>
           </article>
           <article class="approach-card">
             <h3>Breadth when the task needs it</h3>
@@ -379,7 +394,7 @@
           </article>
           <article class="approach-card">
             <h3>Leaving things cleaner</h3>
-            <p>I remove dead code and losing A/B variants, close the regressions my own large changes cause, and write the rule down so that the same mistake is not made twice.</p>
+            <p>I remove dead code and losing A/B variants, close the regressions my own large changes cause, and document what I learned, so the team does not repeat the same mistakes.</p>
           </article>
         </div>
       </div>

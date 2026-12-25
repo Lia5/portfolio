@@ -14,7 +14,7 @@
     "stats": [
       { "value": "8+", "label": "years in web development" },
       { "value": "3", "label": "SaaS products (Vue &amp; React)" },
-      { "value": "6+", "label": "WordPress sites for EU &amp; US clients" }
+      { "value": "20+", "label": "WordPress sites for EU &amp; US clients" }
     ]
   },
   "about": {
@@ -102,7 +102,7 @@
   "caseStudies": {
     "label": "04 · Case studies",
     "title": "Real problems and how I solved them",
-    "lead": "Fourteen cases from SaaS products and WordPress projects, each with the problem, what I did and the result. Six of them in short:",
+    "lead": "Fifteen cases from SaaS products and WordPress projects, each with the problem, what I did and the result. Six of them in short:",
     "teasers": [
       {
         "id": "case-01",
@@ -125,8 +125,8 @@
       {
         "id": "case-05",
         "type": "Case 05 · Product frontend · Component design",
-        "title": "A report system where each new report costs a fraction of the first",
-        "text": "The first report took 87 files and about 3,600 lines. The fifth took 4 files and about 560."
+        "title": "Interactive reports built from reusable blocks",
+        "text": "Each new report needs less code than the one before: 87 files and about 3,600 lines for the first, 4 files and about 560 lines for the fifth."
       },
       {
         "id": "case-08",
@@ -138,11 +138,11 @@
         "id": "case-11",
         "type": "Case 11 · WordPress · CI/CD · Debugging",
         "title": "The incident: a green deploy and a site without styles",
-        "text": "Traced to the root cause and closed as a whole class of error, with the fix documented for the next engineer."
+        "text": "Traced to the root cause, closed as a whole class of error, and documented for the team."
       }
     ],
-    "more": "View all 14 case studies",
-    "moreNote": "Also inside: retention flows, an AI feature, IRS e-filing, a page cache, security hardening and accessibility."
+    "more": "View all 15 case studies",
+    "moreNote": "Also inside: retention flows, an AI feature, IRS e-filing, security hardening and accessibility."
   },
   "ai": {
     "label": "05 · AI workflows",
