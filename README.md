@@ -18,7 +18,8 @@ npm run preview  # serve the production build locally
 ## Structure
 
 ```
-index.html              page markup (Vite entry)
+index.html              main page markup (Vite entry)
+cases.html              case studies page (second Vite entry)
 src/
   main.js               JS entry — wires up the modules below
   js/                   nav, header, scroll-spy, reveal

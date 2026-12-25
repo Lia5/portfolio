@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case studies — Olena Portna, Frontend Developer</title>
+  <meta name="description" content="Fourteen case studies from SaaS products and WordPress projects: the problem, what I did and the result. Vue 3, TypeScript, React, payments, CI/CD, security and accessibility.">
+  <meta name="author" content="Olena Portna">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Case studies — Olena Portna">
+  <meta property="og:description" content="Real problems from SaaS products and WordPress projects, and how I solved them.">
+  <meta property="og:url" content="https://lia5.github.io/portfolio/cases.html">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23178556'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23ffffff'%3EOP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/src/styles/main.scss">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="logo" aria-label="Olena Portna — home">
+        <span class="logo-mark">OP</span>
+        <span class="logo-text">Olena Portna</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="./#about">About</a>
+        <a href="./#skills">Skills</a>
+        <a href="./#projects">Projects</a>
+        <a href="cases.html" aria-current="page">Case studies</a>
+        <a href="./#contact" class="btn btn-small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero-page" id="top">
+      <div class="container hero-inner">
+        <p class="eyebrow">Case studies · 2022–2026</p>
+        <h1>Real problems, and <span class="accent">how I solved them</span></h1>
+        <p class="lead">
+          Fourteen cases from three SaaS products and a line of WordPress projects. Each one states the problem,
+          what I did and what changed. The figures come from the repositories: files, lines, steps and
+          measured server responses.
+        </p>
+        <ul class="case-nav" aria-label="Sections on this page">
+          <li><a href="#product">Product frontend <span>7</span></a></li>
+          <li><a href="#fullstack">Full-stack &amp; build <span>2</span></a></li>
+          <li><a href="#wordpress">WordPress &amp; infrastructure <span>5</span></a></li>
+          <li><a href="#approach">How I work</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="product">
+      <div class="container">
+        <p class="section-label">01 · Product frontend</p>
+        <h2>Vue and React products with subscriptions</h2>
+        <p class="lead">
+          Funnels, paywalls, payments and account areas for B2C products, where a frontend mistake
+          is measured in lost revenue.
+        </p>
+
+        <div class="cases-grid">
+          <article class="case-card" id="case-01">
+            <p class="case-type">Case 01 · Two B2C subscription products · Vue 3 + TypeScript</p>
+            <h3>Sales funnels: from copied pages to one typed config</h3>
+            <p>
+              Both products grow through themed marketing funnels. Each new funnel was made by copying four to
+              six pages. By the ninth funnel one project held about a hundred nearly identical files, and every
+              change to a shared block had to be repeated in each copy.
+            </p>
+            <ul class="case-stats">
+              <li><strong>−18,000</strong><span>lines of duplicated code removed in one product</span></li>
+              <li><strong>96</strong><span>page files deleted</span></li>
+              <li><strong>244</strong><span>lines for a new funnel, down from about 1,500</span></li>
+              <li><strong>3</strong><span>funnels shipped in a single day</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>One typed description of a funnel.</strong> I designed a funnel type and a single config that holds step URLs, the order of steps, texts, chart data, FAQ, reviews and the price type.</li>
+              <li><strong>Shared pages read the config.</strong> The funnel is resolved from the URL. Differences between funnels — step order, optional steps, a shorter route for logged-in users — became data instead of code.</li>
+              <li><strong>Migrated without stopping the product.</strong> One funnel at a time, while product tasks and A/B tests kept running in parallel; the old pages were deleted afterwards.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>A new funnel is a config entry instead of a set of new pages, and an edit to a shared block reaches every funnel at once: 11 in one product, 16 in the other.</p>
+            <ul class="tags tags-sm"><li>Vue 3</li><li>TypeScript</li><li>Pinia</li><li>Vue Router</li><li>Refactoring</li></ul>
+          </article>
+
+          <article class="case-card" id="case-02">
+            <p class="case-type">Case 02 · B2C subscription products · Payments</p>
+            <h3>Prices and checkout that cannot disagree with the payment system</h3>
+            <p>
+              Payment logic was copied into every paywall page, and prices were typed into the frontend as
+              numbers. Every price change needed a release, and any mismatch meant a customer could see one
+              amount and be charged another.
+            </p>
+            <ul class="case-stats">
+              <li><strong>2</strong><span>payment providers: PayPro Global and Paddle Billing</span></li>
+              <li><strong>3</strong><span>price tiers driven by a timer</span></li>
+              <li><strong>4</strong><span>composables instead of per-page copies</span></li>
+              <li><strong>0</strong><span>frontend releases for a price change</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>Prices come from the payment system.</strong> Price, duration and billing cycle are read from the provider's product. If a product is not found, the plan is hidden instead of being shown with a wrong price.</li>
+              <li><strong>One checkout module for PayPro Global.</strong> I rewrote the embedded checkout as an independent module and moved the logic out of page copies into composables.</li>
+              <li><strong>Inline checkout with Paddle Billing.</strong> A checkout embedded in the page, a tax preview for the visitor's country, a provider switch controlled from the backend, and a sandbox mode that turns itself on for test tokens.</li>
+              <li><strong>Three-tier pricing.</strong> A discount with a countdown, an extra discount for visitors who closed the checkout, and the full price once the timer ends. The legal text under the button always states the amount that will actually be charged.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>Pricing experiments no longer wait for a frontend release, and the amount on the page is the amount the payment system sells.</p>
+            <ul class="tags tags-sm"><li>Vue 3</li><li>TypeScript</li><li>PayPro Global</li><li>Paddle Billing</li><li>Composables</li></ul>
+          </article>
+
+          <article class="case-card" id="case-03">
+            <p class="case-type">Case 03 · Subscription products · Reliability</p>
+            <h3>Payment edge cases, where a bug costs real money</h3>
+            <p>
+              The most expensive bugs are quiet ones: the payment succeeds, nothing looks broken, and a customer
+              is left without what they paid for. I look for these paths on purpose.
+            </p>
+            <ul class="case-stats">
+              <li><strong>3</strong><span>recovery steps before a payment is blocked</span></li>
+              <li><strong>40</strong><span>lines of code to close “paid, but no access”</span></li>
+              <li><strong>2</strong><span>payment pages with a corrected wallet amount</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>Paid, but no access.</strong> A visitor sometimes reached the checkout without a customer ID, so the payment could not be linked to an account. I added a recovery chain: application state, a local copy, a repeated backend request. Only if all three fail is the checkout blocked and the team alerted.</li>
+              <li><strong>Wrong amount in Apple Pay and Google Pay.</strong> After a change of plan period or a promo code, the wallet button kept the old price. I traced it to the discount being recalculated only for the visible plan and fixed it on both payment pages.</li>
+              <li><strong>Empty screen after payment.</strong> The report is generated asynchronously and was not ready when the customer arrived. I added waiting and error states, polling with a time limit and a retry.</li>
+              <li><strong>Silent failures made loud.</strong> Missing data before the checkout now sends the team a notification with the reason.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>A customer no longer pays into a dead end, and when something does go wrong the team gets a signal with the cause.</p>
+            <ul class="tags tags-sm"><li>Vue 3</li><li>JavaScript</li><li>Apple Pay / Google Pay</li><li>Async flows</li><li>Error handling</li></ul>
+          </article>
+
+          <article class="case-card" id="case-04">
+            <p class="case-type">Case 04 · Subscription products · Retention</p>
+            <h3>Subscription cancellation as a flow, not a button</h3>
+            <p>
+              Cancelling was a single click. The product offered no alternative and never learned why people
+              were leaving.
+            </p>
+            <ul class="case-stats">
+              <li><strong>8</strong><span>screens in the flow</span></li>
+              <li><strong>4</strong><span>API endpoints integrated</span></li>
+              <li><strong>3</strong><span>outcomes: pause, discount or cancel</span></li>
+              <li><strong>2</strong><span>payment systems behind one survey: Stripe and FastSpring</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>A multi-step flow.</strong> Reason, confirmation, an offer to pause, a discount offer, cancellation. Each action has its own error state with a retry.</li>
+              <li><strong>The step lives in the URL.</strong> The back button, a page reload and a direct link all work.</li>
+              <li><strong>Survey separated from billing.</strong> In another product I built retention modals that differ by plan type and moved the survey answers to their own validated API endpoint, so a cancellation no longer depends on whether the questionnaire was saved. The same logic serves both Stripe and FastSpring subscriptions.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>The product offers a pause and a discount before a customer leaves, and collects structured data on why they do.</p>
+            <ul class="tags tags-sm"><li>Vue 3</li><li>TypeScript</li><li>Laravel</li><li>REST API</li><li>Stripe</li><li>FastSpring</li></ul>
+          </article>
+
+          <article class="case-card" id="case-05">
+            <p class="case-type">Case 05 · Two B2C subscription products · Component design</p>
+            <h3>A report system where each new report costs a fraction of the first</h3>
+            <p>
+              Test results were delivered as a file to download. The products needed interactive reports in the
+              account area, with a different structure for every test type.
+            </p>
+            <ul class="case-stats">
+              <li><strong>8</strong><span>report types across two products</span></li>
+              <li><strong>25–30</strong><span>reusable blocks in each library</span></li>
+              <li><strong>87 → 4</strong><span>files: the first report against the fifth</span></li>
+              <li><strong>46</strong><span>components with print styles</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>A library of report blocks.</strong> Cards, level scales, charts, dashboards, quotes and progress indicators, with the report data typed in TypeScript.</li>
+              <li><strong>A registry of report types.</strong> One entry defines the component, the menu and the rules for hiding empty sections.</li>
+              <li><strong>Waiting states.</strong> Polling of the generation status with a timeout, a “report is being prepared” page and error handling.</li>
+              <li><strong>Print with CSS only.</strong> A4 format, sizes in points, control of page breaks. Saving to PDF works through the browser, with no server-side generation.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>The first report took 87 files and about 3,600 lines. The fifth took 4 files and about 560.</p>
+            <ul class="tags tags-sm"><li>Vue 3</li><li>TypeScript</li><li>SCSS</li><li>Print CSS</li><li>SVG charts</li></ul>
+          </article>
+
+          <article class="case-card" id="case-06">
+            <p class="case-type">Case 06 · SaaS document editor · React · AI feature</p>
+            <h3>AI document actions in an online document editor</h3>
+            <p>
+              The editor's AI assistant could answer general questions about a form, but it did not work with
+              the content of the user's own document.
+            </p>
+            <ul class="case-stats">
+              <li><strong>5</strong><span>AI commands, from summary to translation</span></li>
+              <li><strong>84</strong><span>files in the main change</span></li>
+              <li><strong>2</strong><span>applications sharing one chat</span></li>
+              <li><strong>40</strong><span>pages: a limit handled in the UI</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>Asynchronous document preparation.</strong> Status request, start of preparation, polling every three seconds, then the command is sent automatically. The interval is guaranteed to stop on success, error and exception.</li>
+              <li><strong>Context attached once.</strong> The document joins the dialog a single time and later commands reuse it, which means fewer tokens per request.</li>
+              <li><strong>Edge cases.</strong> A page limit, a retry that first removes the failed message from the history, and a mobile layout that reacts correctly to the on-screen keyboard.</li>
+              <li><strong>Reuse instead of a copy.</strong> The same chat component was built into the tax forms application through a context flag that hides what is irrelevant there.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>A user gets a summary or the key points of a document in one click, and the feature became the base for further commands.</p>
+            <ul class="tags tags-sm"><li>React 18</li><li>Redux Saga</li><li>Reselect</li><li>Visual Viewport API</li><li>REST API</li></ul>
+          </article>
+
+          <article class="case-card" id="case-07">
+            <p class="case-type">Case 07 · SaaS document editor · React · Tax domain</p>
+            <h3>IRS 1099 e-filing: statuses and tax years a user can understand</h3>
+            <p>
+              After filing a form the user saw only whether it was rejected. In reality a form passes separate
+              checks at the IRS and at state tax authorities, and the product supported a single tax year.
+            </p>
+            <ul class="case-stats">
+              <li><strong>10</strong><span>filing statuses in one config</span></li>
+              <li><strong>29</strong><span>files touched by the status work</span></li>
+              <li><strong>1</strong><span>entry to add a new status</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>One source of truth for statuses.</strong> Icons, colours and labels come from a single config used by every screen. Rejection reasons are grouped by federal and state returns.</li>
+              <li><strong>Multi-year product.</strong> A year switcher whose list is derived from backend data, with the full Redux and saga flow behind it.</li>
+              <li><strong>A blocked button that explains itself.</strong> Filing is disabled until the IRS acceptance window opens, and the tooltip shows the reason and the date.</li>
+              <li><strong>A mandatory step inside the product.</strong> Sending a copy of the form to the recipient became a single checkbox.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>A user sees the state of a filing in each jurisdiction and knows what to fix. Adding the next tax year needs no changes to the logic.</p>
+            <ul class="tags tags-sm"><li>React 18</li><li>Redux Saga</li><li>Reselect</li><li>Domain modelling</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fullstack">
+      <div class="container">
+        <p class="section-label">02 · Full-stack &amp; build tooling</p>
+        <h2>From the API endpoint to the bundle</h2>
+        <p class="lead">
+          Work on a large SaaS product where a frontend task often continued into Laravel and into the build system.
+        </p>
+
+        <div class="cases-grid">
+          <article class="case-card" id="case-08">
+            <p class="case-type">Case 08 · SaaS product · Build system</p>
+            <h3>Frontend build migrated from Gulp to Webpack 5</h3>
+            <p>
+              Site styles and scripts were built by a Gulp pipeline, the React applications by Webpack. Two
+              build systems, JavaScript glued together without modules, outdated dependencies, and third-party
+              widgets slowing down the SEO landing pages that bring most of the traffic.
+            </p>
+            <ul class="case-stats">
+              <li><strong>955</strong><span>files in the migration commit</span></li>
+              <li><strong>2 → 1</strong><span>build systems</span></li>
+              <li><strong>30+</strong><span>modules moved to ES imports</span></li>
+              <li><strong>3</strong><span>entry points after code splitting</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>One Webpack config.</strong> Babel, Sass, minification, asset copying, critical CSS with PurgeCSS and environment variables, in the workspace the React applications already used.</li>
+              <li><strong>Modules instead of concatenation.</strong> More than thirty scripts were converted to ES imports; the Gulp file and leftovers of an older bundler were removed.</li>
+              <li><strong>I closed my own regressions.</strong> In the following weeks I found and fixed what the move had broken: modals, document tags, checkboxes.</li>
+              <li><strong>Faster first screen.</strong> The bundle was split so that header search and navigation become interactive first; third-party widgets load after the page, and lazy loading was removed from first-screen images.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>One build command for the whole frontend, modular JavaScript, and fewer blocking resources on the highest-traffic pages.</p>
+            <ul class="tags tags-sm"><li>Webpack 5</li><li>Gulp</li><li>Babel</li><li>PurgeCSS</li><li>Core Web Vitals</li></ul>
+          </article>
+
+          <article class="case-card" id="case-09">
+            <p class="case-type">Case 09 · SaaS product · Laravel + React</p>
+            <h3>Two features delivered end to end, from UI to API</h3>
+            <p>
+              A document could be uploaded only from a computer or by a link, and the product could generate
+              only one kind of form. Both gaps needed work on the backend as well as the interface.
+            </p>
+            <ul class="case-stats">
+              <li><strong>2</strong><span>cloud providers: Google Drive and Dropbox</span></li>
+              <li><strong>≈3,200</strong><span>lines in the invoice generator</span></li>
+              <li><strong>56</strong><span>files across React and Laravel</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>Import from cloud storage.</strong> Laravel API endpoints with request validation and a download service that checks size and type; Google Picker and the Dropbox SDK on the frontend, with loading and error states.</li>
+              <li><strong>Refactored on the second provider.</strong> When Dropbox was added I extracted the shared logic into its own service layer instead of duplicating it, so a third provider needs no rewrite.</li>
+              <li><strong>Invoice generator.</strong> Dynamic line items, totals with tax and discount, logo upload with a preview, and a declarative description of fields and validation rules.</li>
+              <li><strong>Standard mechanisms over custom ones.</strong> A hand-written validator was replaced with the framework's own request validation.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>Two new ways to bring a document into the editor, and a generator that grew from one form into an extensible builder.</p>
+            <ul class="tags tags-sm"><li>React</li><li>Redux Saga</li><li>PHP</li><li>Laravel</li><li>Google Picker</li><li>Dropbox SDK</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="wordpress">
+      <div class="container">
+        <p class="section-label">03 · WordPress &amp; infrastructure</p>
+        <h2>Performance, security and delivery</h2>
+        <p class="lead">
+          Work on an agency WordPress starter and the client sites built from it, where one change
+          reaches every new project. Three automation cases from the same line of work are on the
+          <a href="./#ai">main page</a>.
+        </p>
+
+        <div class="cases-grid">
+          <article class="case-card" id="case-10">
+            <p class="case-type">Case 10 · Agency starter · PHP · Performance</p>
+            <h3>A full-page cache that replaced a commercial plugin</h3>
+            <p>
+              The sites run in two environments, containers and ordinary shared hosting. The commercial cache
+              plugin needed a licence, separate updates and configuration on every site. The team needed a
+              cache that travels with the starter and works wherever there is PHP and a writable directory.
+            </p>
+            <ul class="case-stats">
+              <li><strong>≈3,000</strong><span>lines of PHP and documentation</span></li>
+              <li><strong>2</strong><span>environments: containers and shared hosting</span></li>
+              <li><strong>0</strong><span>paid cache licences left in the projects</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>Guests only.</strong> Logged-in users, the cart, checkout, the account, search and any response that sets a cookie are always served live.</li>
+              <li><strong>Aware of the shop.</strong> A stock change clears only that product's pages. A price change clears everything, because a stale price in a shop is a legal risk.</li>
+              <li><strong>Built for load.</strong> Compressed entries, <code>ETag</code> and <code>304</code> responses, protection against a cache stampede, marketing parameters ignored in the cache key, and warm-up in small steps.</li>
+              <li><strong>Safe to write to disk.</strong> File names come only from a hash, the store is unreachable over HTTP, and nothing written is ever executed.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>A cached page is served before the theme and plugins load. The paid dependency was removed from all projects, and the engine became a separate plugin for sites outside the starter.</p>
+            <ul class="tags tags-sm"><li>PHP 8</li><li>WordPress</li><li>WooCommerce</li><li>WPML</li><li>nginx</li><li>Apache</li></ul>
+          </article>
+
+          <article class="case-card" id="case-11">
+            <p class="case-type">Case 11 · Client site · CI/CD · Debugging</p>
+            <h3>The incident: a green deploy and a site without styles</h3>
+            <p>
+              After a routine deploy the pipeline was green, yet the live site had lost its main stylesheet. The
+              new CSS files were on the server and the old ones were gone, but the build manifest was still the
+              previous one and pointed at files that no longer existed.
+            </p>
+            <ul class="case-stats">
+              <li><strong>3</strong><span>correct mechanisms that failed together</span></li>
+              <li><strong>15</strong><span>lines in the fix</span></li>
+              <li><strong>1</strong><span>new row in the team's failure table</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>Git history.</strong> A step that restores file times took its paths from the log, which also names files deleted long ago. The freshly built manifest received the date of an old commit.</li>
+              <li><strong>Hashed file names.</strong> Hashes have a fixed length, so the size of the manifest did not change between builds.</li>
+              <li><strong>rsync.</strong> It compares size and time, saw a match and skipped the manifest, while faithfully deleting the CSS the old manifest referred to.</li>
+              <li><strong>The fix and the record.</strong> File times are now restored only for files tracked at present. I wrote the cause into a code comment and into the deploy documentation.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>The whole class of error is closed: generated files are always uploaded. The next engineer with the same symptom will find the cause in the documentation.</p>
+            <ul class="tags tags-sm"><li>GitHub Actions</li><li>rsync / SSH</li><li>Git</li><li>Vite</li><li>Shell</li></ul>
+          </article>
+
+          <article class="case-card" id="case-12">
+            <p class="case-type">Case 12 · Client site · Security</p>
+            <h3>Hardening proven by measurement, not by assumption</h3>
+            <p>
+              During a security review I checked the project with real requests instead of reading the
+              configuration and trusting it. Several protections that looked present turned out not to work.
+            </p>
+            <ul class="case-stats">
+              <li><strong>200 → 403</strong><span>response for PHP under the content directory</span></li>
+              <li><strong>5</strong><span>gaps found by measuring</span></li>
+              <li><strong>1</strong><span>request to re-check each protection</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>What the requests showed.</strong> PHP files under the content directory were executed, a server returned PHP source as plain text for some paths, an existing upload rule was dead because of how the web server orders its rules, and the security headers depended on a variable that did not exist on the hosting.</li>
+              <li><strong>Rules by extension, not by a list of paths.</strong> A newly mounted directory cannot become a new leak.</li>
+              <li><strong>Every protection has a test.</strong> A canary file makes the upload rule checkable with a single request, and line endings are pinned so that a rule file is never silently ignored.</li>
+              <li><strong>Development servers closed.</strong> All of them sit behind authentication, and a deploy fails if the password is not set instead of publishing the site without it.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>Each gap is closed and can be re-verified in seconds. The rules are written down for the team, with a table of things that look like security but are not.</p>
+            <ul class="tags tags-sm"><li>nginx</li><li>Apache</li><li>Traefik</li><li>WordPress</li><li>Security</li></ul>
+          </article>
+
+          <article class="case-card" id="case-13">
+            <p class="case-type">Case 13 · Client site · Accessibility</p>
+            <h3>Accessibility: audit, fixes and rules for the team</h3>
+            <p>
+              For the website of a public institution in Germany, accessibility is a requirement. Two automated
+              checkers showed the typical problems: links acting as buttons, duplicated IDs, hidden elements
+              still reachable by keyboard, and focus disappearing under the sticky header.
+            </p>
+            <ul class="case-stats">
+              <li><strong>2</strong><span>checkers: axe and IBM Accessibility Checker</span></li>
+              <li><strong>6</strong><span>patterns in the team rules</span></li>
+              <li><strong>1</strong><span>attribute that removes hidden content from tab order</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>Right element for the job.</strong> Menu items that only open a submenu became buttons instead of links.</li>
+              <li><strong>Hidden means hidden.</strong> Closed submenus, collapsed answers and popups get <code>inert</code>, so they leave both the accessibility tree and the tab order.</li>
+              <li><strong>A root cause in CSS.</strong> Focus was covered by the header because the script wrote the header height on <code>body</code> while the scroll offset reads it on <code>html</code>. Custom properties are not inherited upwards, so a static fallback always applied.</li>
+              <li><strong>Rules, not a one-off fix.</strong> I wrote six patterns with bad and good examples, and an interactive audit procedure the team can run.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>The checkers' findings are closed, and new blocks are written accessible from the start instead of being fixed after an audit.</p>
+            <ul class="tags tags-sm"><li>WCAG</li><li>axe</li><li>HTML</li><li>CSS</li><li>Vanilla JS</li></ul>
+          </article>
+
+          <article class="case-card" id="case-14">
+            <p class="case-type">Case 14 · Client site · WordPress core</p>
+            <h3>Three content problems solved at the level of WordPress core</h3>
+            <p>
+              A wildlife park website needed things that plugins do not give: page URLs that share a path with a
+              taxonomy, time-dependent content on cached pages, and a map the client maintains alone.
+            </p>
+            <ul class="case-list">
+              <li><strong>Category pages that returned 404 from time to time.</strong> WordPress generated its own rule for the taxonomy, which intercepted the page's URL. Switching it off held only until some plugin rebuilt the rules. I filter the rules both when they are generated and when the saved set is read, and recognise the unwanted ones by what they query.</li>
+              <li><strong>Opening hours behind a full-page cache.</strong> “Open today from 9:00” depends on the time, while the page is cached for hours. PHP renders the initial text and a small script recalculates it from the browser's time. Without JavaScript the correct server-side text is shown.</li>
+              <li><strong>An interactive map the client edits.</strong> Pins positioned over an SVG, a shared set stored once and reused by blocks, and a hint with the cursor coordinates for administrators, so placing a pin needs no guessing.</li>
+              <li><strong>Stable identifiers.</strong> Pins were linked by row index, so reordering rows broke blocks already placed. I generate permanent IDs on save and handle the copied-row case.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>Routing no longer depends on which plugin rebuilt the rules, the cache stays fully on, and the client manages the map without a developer.</p>
+            <ul class="tags tags-sm"><li>PHP 8</li><li>WordPress</li><li>Rewrite rules</li><li>ACF Pro</li><li>Vanilla JS</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach">
+      <div class="container">
+        <p class="section-label">04 · How I work</p>
+        <h2>What these cases have in common</h2>
+        <div class="approach-grid">
+          <article class="approach-card">
+            <h3>Configuration instead of copies</h3>
+            <p>Funnels, reports, form statuses, prices. When I see the same thing built for the third time, I replace the copies with one source of truth, and the next unit costs several times less.</p>
+          </article>
+          <article class="approach-card">
+            <h3>The cause, not the symptom</h3>
+            <p>I read the framework's source and measure what the server really answers. The fix for a broken editor, a stuck manifest or a wrong wallet amount came from finding why, not from trying things.</p>
+          </article>
+          <article class="approach-card">
+            <h3>Care where money moves</h3>
+            <p>Prices, checkout, discounts, cancellation. In these paths I add safeguards and alerts, because a quiet failure there is paid for by a customer.</p>
+          </article>
+          <article class="approach-card">
+            <h3>Thinking about failure first</h3>
+            <p>What happens mid-deploy, when the report is not ready, when the timer ends, when a secret is empty in a scheduled run. I design the waiting, error and retry states together with the happy path.</p>
+          </article>
+          <article class="approach-card">
+            <h3>Breadth when the task needs it</h3>
+            <p>Markup, Vue and React, a Laravel endpoint, a WordPress hook, a CI pipeline. I follow a problem to where it actually lives instead of stopping at the edge of the frontend.</p>
+          </article>
+          <article class="approach-card">
+            <h3>Leaving things cleaner</h3>
+            <p>I remove dead code and losing A/B variants, close the regressions my own large changes cause, and write the rule down so that the same mistake is not made twice.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-inner">
+        <p class="section-label">Contact</p>
+        <h2>Have a problem like one of these?</h2>
+        <p class="lead">I'm open to full-time remote positions and contract work with teams in the US, Canada and Europe.</p>
+        <div class="hero-actions center">
+          <a href="mailto:liaforweb@gmail.com" class="btn">Email me</a>
+          <a href="./" class="btn btn-ghost">Back to the main page</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Olena Portna</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

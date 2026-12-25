@@ -33,6 +33,8 @@
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
+        <a href="#case-studies">Case studies</a>
+        <a href="#ai">AI workflows</a>
         <a href="#contact" class="btn btn-small">Contact</a>
       </nav>
     </div>
@@ -247,10 +249,155 @@
       </div>
     </section>
 
+    <section class="section" id="case-studies">
+      <div class="container">
+        <p class="section-label">04 · Case studies</p>
+        <h2>Real problems and how I solved them</h2>
+        <p class="lead">
+          Fourteen cases from SaaS products and WordPress projects, each with the problem, what I did
+          and the result. Six of them in short:
+        </p>
+
+        <ul class="case-teasers">
+          <li class="case-teaser">
+            <p class="case-type">Case 01 · Product frontend · Vue 3 + TypeScript</p>
+            <h3><a href="cases.html#case-01">Sales funnels: from copied pages to one typed config</a></h3>
+            <p>A new funnel is a config entry instead of a set of new pages: 11 funnels in one product, 16 in the other.</p>
+          </li>
+          <li class="case-teaser">
+            <p class="case-type">Case 02 · Product frontend · Payments</p>
+            <h3><a href="cases.html#case-02">Prices and checkout that cannot disagree with the payment system</a></h3>
+            <p>Prices are read from PayPro Global and Paddle Billing, so pricing experiments no longer wait for a frontend release.</p>
+          </li>
+          <li class="case-teaser">
+            <p class="case-type">Case 03 · Product frontend · Reliability</p>
+            <h3><a href="cases.html#case-03">Payment edge cases, where a bug costs real money</a></h3>
+            <p>A recovery chain before the checkout and alerts for the team: a customer no longer pays into a dead end.</p>
+          </li>
+          <li class="case-teaser">
+            <p class="case-type">Case 05 · Product frontend · Component design</p>
+            <h3><a href="cases.html#case-05">A report system where each new report costs a fraction of the first</a></h3>
+            <p>The first report took 87 files and about 3,600 lines. The fifth took 4 files and about 560.</p>
+          </li>
+          <li class="case-teaser">
+            <p class="case-type">Case 08 · Full-stack · Build system</p>
+            <h3><a href="cases.html#case-08">Frontend build migrated from Gulp to Webpack 5</a></h3>
+            <p>One build command for the whole frontend, modular JavaScript and fewer blocking resources.</p>
+          </li>
+          <li class="case-teaser">
+            <p class="case-type">Case 11 · WordPress · CI/CD · Debugging</p>
+            <h3><a href="cases.html#case-11">The incident: a green deploy and a site without styles</a></h3>
+            <p>Traced to the root cause and closed as a whole class of error, with the fix documented for the next engineer.</p>
+          </li>
+        </ul>
+
+        <div class="section-more">
+          <a class="btn" href="cases.html">View all 14 case studies <span aria-hidden="true">→</span></a>
+          <p class="muted">Also inside: retention flows, an AI feature, IRS e-filing, a page cache, security hardening and accessibility.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="ai">
+      <div class="container">
+        <p class="section-label">05 · AI workflows</p>
+        <h2>Automating development with AI</h2>
+        <p class="lead">
+          I use <strong>Claude Code</strong> daily — AI agents, custom skills and MCP integrations —
+          to automate development workflows and cut repetitive tasks. Three practical examples:
+        </p>
+
+        <div class="cases-grid">
+          <article class="case-card">
+            <p class="case-type">Case 01 · WordPress plugin · MCP server</p>
+            <h3>Go-live audit plugin with a built-in AI agent</h3>
+            <p>
+              Every website the agency launched had to pass a long go-live checklist. I designed and built a
+              standalone WordPress plugin that turns this checklist into a product for the whole team: it runs
+              the checks itself, records every result, and lets an AI agent work through the list —
+              and, when permitted, fix what fails.
+            </p>
+            <ul class="case-stats">
+              <li><strong>45+</strong><span>launch checks in one place</span></li>
+              <li><strong>10</strong><span>MCP tools for the agent</span></li>
+              <li><strong>6</strong><span>repair skills shipped inside</span></li>
+              <li><strong>13</strong><span>releases in two months</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>Covers the whole launch.</strong> Legal pages, SEO and schema.org markup, PageSpeed, security headers, accessibility, spam protection, Open Graph and favicon, the 404 page, redirects, cross-browser and device checks.</li>
+              <li><strong>The plugin is its own MCP server.</strong> Claude Code or ChatGPT connects to the site, picks up the queued checks, runs them and writes each result back into its row — with a screenshot attached to the project task where a check needs proof.</li>
+              <li><strong>Two modes, chosen by the admin.</strong> Analysis only, or “Allow fixes”: the agent then repairs what failed by following the skills bundled with the plugin (schema markup, OG image, 404 page, legal page template) and checks again.</li>
+              <li><strong>Safe by design.</strong> Checks are strictly read-only, every change sits behind a separate confirmed action, each request needs a key over HTTPS, and no AI API key is stored on the site.</li>
+              <li><strong>Maintained like a product.</strong> Installs on any site, updates itself from GitHub Releases, supports multisite, with CI linting on PHP 7.4 and 8.4 and one-command releases.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>Pre-launch QA takes significantly less time and far less manual verification, and every site goes live against the same documented standard.</p>
+            <ul class="tags tags-sm"><li>Claude Code</li><li>MCP server</li><li>Custom skills</li><li>WordPress</li><li>PHP</li><li>GitHub Actions</li></ul>
+          </article>
+
+          <article class="case-card">
+            <p class="case-type">Case 02 · Claude Code skill · CI/CD</p>
+            <h3>Auto-deploy to any customer hosting, set up by an AI skill</h3>
+            <p>
+              Many customer sites lived on shared hosting where the only deploy was a person with an SFTP client.
+              I wrote a Claude Code skill that turns such a project into “a merge into production is the deploy”:
+              built on the GitHub Actions runner, checked before the first byte is sent, and verified against
+              the live site afterwards.
+            </p>
+            <ul class="case-stats">
+              <li><strong>3</strong><span>transports: SSH, SFTP, FTP</span></li>
+              <li><strong>3</strong><span>pipeline stages: gate, deploy, verify</span></li>
+              <li><strong>10</strong><span>guided setup steps</span></li>
+              <li><strong>0</strong><span>secrets stored on the server</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>Measures before it configures.</strong> The skill probes the host to choose the transport, confirms where WordPress actually lives, and tests how Apache treats <code>.htaccess</code> in each directory. When an account holds several installs, it stops and asks instead of guessing.</li>
+              <li><strong>A three-stage pipeline.</strong> Gate builds the project and proves the build is complete. Deploy uploads in an order that keeps the site whole mid-transfer and saves the previous build as a rollback artifact. Verify proves which commit is live and that no PHP file is reachable by URL.</li>
+              <li><strong>A state machine, not a wizard.</strong> It detects what already exists — a half-configured workflow, secrets under the wrong names, a site deployed by hand for a year — and closes only the gap.</li>
+              <li><strong>Security built in.</strong> Host keys are pinned, secrets are scoped to the production environment, passwords never appear on a command line, and the server pulls nothing and runs no command.</li>
+              <li><strong>A safe first run.</strong> The workflow file is generated from a template and validated, never written by hand, and a dry run lists exactly what will change before the first real deploy.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>Developers release by merging a pull request into production. Every project gets the same verified pipeline — on anything from full SSH to FTP-only hosting — which saves setup time and keeps releases consistent.</p>
+            <ul class="tags tags-sm"><li>Claude Code skills</li><li>GitHub Actions</li><li>CI/CD</li><li>Shell</li><li>SSH / SFTP / FTP</li><li>WordPress</li></ul>
+          </article>
+
+          <article class="case-card">
+            <p class="case-type">Case 03 · Scheduled workflow · Claude Code skill</p>
+            <h3>Weekly plugin updates that verify themselves</h3>
+            <p>
+              The agency maintained a large number of WordPress sites, and plugins installed through Composer
+              go stale unless someone remembers to bump them. I built a scheduled GitHub Actions workflow —
+              packaged as a Claude Code skill, so it can be installed in any project — that updates plugins
+              on the dev branch every week and then proves the dev site still works.
+            </p>
+            <ul class="case-stats">
+              <li><strong>3</strong><span>update sources in one run</span></li>
+              <li><strong>1</strong><span>pull request a week, auto-merged</span></li>
+              <li><strong>5</strong><span>checks on dev after each update</span></li>
+              <li><strong>0</strong><span>manual steps in a normal week</span></li>
+            </ul>
+            <ul class="case-list">
+              <li><strong>Every source in one run.</strong> Composer packages — wordpress.org plugins, ACF Pro, WordPress core and our own custom plugins — plus premium plugins shipped as zips that Composer cannot see. For WPML I wrote an updater that reads the vendor feed, downloads each zip and verifies it before swapping it in.</li>
+              <li><strong>One pull request a week.</strong> All updates land in a single PR with a table of what changed. It is merged automatically, and the merge triggers a deployment to the dev server through Coolify.</li>
+              <li><strong>Verified after deploy.</strong> The workflow waits until dev runs the merged commit, clears the page cache, then checks the site as a visitor and as an administrator: no fatal errors and no pending database updates.</li>
+              <li><strong>Fails loudly, never silently.</strong> A failed download is rolled back without holding back the other updates, and the run still ends red so someone hears about it. Major versions and the live site are never touched.</li>
+              <li><strong>Installed by a skill.</strong> It measures the current state, installs the workflow from templates, writes every secret from one git-ignored file into a branch-restricted GitHub environment, and proves the setup with a first run. A status script reports any drift later.</li>
+            </ul>
+            <p class="case-result"><span>Result</span>Plugins on dev — including our custom ones — stay current without anyone thinking about it, a breaking update is caught on dev right after the merge instead of on a live site, and the same setup is reused across projects.</p>
+            <ul class="tags tags-sm"><li>GitHub Actions</li><li>Composer</li><li>Node.js</li><li>Shell</li><li>Coolify</li><li>Claude Code skills</li><li>WordPress</li></ul>
+          </article>
+        </div>
+
+        <p class="cases-summary">
+          I use AI not just to generate code, but to build reusable tools, automate workflows
+          and improve the efficiency of the entire development process.
+        </p>
+      </div>
+    </section>
+
     <section class="section" id="education">
       <div class="container two-col">
         <div>
-          <p class="section-label">04 · Education</p>
+          <p class="section-label">06 · Education</p>
           <h2>Learning never stops</h2>
         </div>
         <div class="edu-grid">
@@ -281,7 +428,7 @@
 
     <section class="section contact" id="contact">
       <div class="container contact-inner">
-        <p class="section-label">05 · Contact</p>
+        <p class="section-label">07 · Contact</p>
         <h2>Let's build something great together</h2>
         <p class="lead">I'm open to full-time remote positions and contract work with teams in the US, Canada and Europe.
           The fastest way to reach me is email.</p>

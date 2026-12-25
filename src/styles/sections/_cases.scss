@@ -1,0 +1,79 @@
+@use "../abstracts" as *;
+
+// AI workflow case studies
+.cases-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.case-card {
+  @include surface;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  transition: border-color .2s ease, transform .2s ease;
+
+  &:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+  h3 { font-size: 1.3rem; }
+
+  p { color: var(--muted); font-size: 1.05rem; }
+
+  code {
+    @include mono(0.85em);
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+
+  .case-type { @include mono(0.875rem); margin-bottom: 6px; color: var(--accent); }
+
+  .case-result {
+    margin: auto 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    font-weight: 600;
+
+    span {
+      @include mono(0.875rem);
+      display: block;
+      margin-bottom: 2px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+  }
+}
+
+// Key figures of a case
+.case-stats {
+  @include list-reset;
+  display: grid;
+  @include columns(2);
+  gap: 16px;
+  margin: 8px 0 24px;
+
+  @include up(md) { @include columns(4); }
+
+  li { border-left: 2px solid var(--accent); padding-left: 14px; }
+  strong { display: block; font-size: 1.6rem; font-weight: 800; line-height: 1.1; }
+  span { color: var(--muted); font-size: 0.9rem; }
+}
+
+.case-list {
+  @include bullet-list;
+  margin: 0 0 1em;
+  font-size: 1.05rem;
+}
+
+.cases-summary {
+  max-width: 62ch;
+  margin: 48px 0 0;
+  padding-left: 20px;
+  border-left: 2px solid var(--accent);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+}

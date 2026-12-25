@@ -1,0 +1,103 @@
+@use "../abstracts" as *;
+
+// Case studies page (cases.html). The cards themselves live in _cases.scss.
+.hero-page {
+  padding-block: clamp(56px, 9vw, 104px) clamp(48px, 6vw, 72px);
+
+  h1 { max-width: 20ch; }
+}
+
+// Jump links to the groups of cases
+.case-nav {
+  @include list-reset;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 36px 0 0;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: border-color .2s ease, background-color .2s ease;
+
+    &:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
+  }
+
+  // Number of cases in the group
+  span { @include mono(0.8rem); color: var(--accent); }
+}
+
+// Short list of cases on the main page; each item links to the full case
+.case-teasers {
+  @include list-reset;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 40px;
+
+  @include up(md) { @include columns(2); }
+  @include up(xl) { @include columns(3); }
+}
+
+.case-teaser {
+  @include surface;
+  position: relative;
+  padding: 24px;
+  transition: border-color .2s ease, transform .2s ease;
+
+  &:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+  h3 { font-size: 1.2rem; }
+
+  // The whole card is the link target
+  h3 a {
+    color: var(--text);
+
+    &::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+    &:hover { text-decoration: none; }
+  }
+
+  p { margin: 0; color: var(--muted); }
+
+  .case-type { @include mono(0.875rem); margin-bottom: 6px; color: var(--accent); }
+}
+
+// Button to the full page under a short list
+.section-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 32px;
+
+  p { max-width: 52ch; margin: 0; }
+}
+
+// "How I work" principles
+.approach-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 40px;
+
+  @include up(md) { @include columns(2); }
+  @include up(xl) { @include columns(3); }
+}
+
+.approach-card {
+  @include surface;
+  padding: 24px;
+
+  p { margin: 0; color: var(--muted); }
+}
