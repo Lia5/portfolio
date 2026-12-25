@@ -140,7 +140,7 @@
             <h3>{{t.education.certsTitle}}</h3>
             <ul>
               {{#each t.education.certs}}
-              <li>{{this}}</li>
+              <li><a href="{{url}}" target="_blank" rel="noopener">{{title}} <span aria-hidden="true">↗</span></a></li>
               {{/each}}
             </ul>
           </div>

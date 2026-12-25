@@ -26,7 +26,7 @@
     ],
     "facts": [
       { "label": "Location", "value": "Ukraine · Remote (UTC+2)" },
-      { "label": "English", "value": "Intermediate High (B1+), certified" },
+      { "label": "English", "value": "B2" },
       { "label": "Work style", "value": "Async-friendly, clear written communication" },
       { "label": "Tools", "value": "Jira, Confluence, YouTrack, Notion, Trello" }
     ]
@@ -215,17 +215,18 @@
   "education": {
     "label": "06 · Education",
     "title": "Learning never stops",
-    "certsTitle": "Certifications (ITVDN)",
+    "certsTitle": "Tech certifications (ITVDN)",
     "certs": [
-      "TypeScript — 2024",
-      "Asynchronous Programming in JavaScript — 2024",
-      "React Basic — 2024",
-      "JavaScript Starter — 2023",
-      "Landing Page Layout, Bootstrap 5"
+      { "title": "TypeScript — 2024", "url": "https://testprovider.com/ua/search-certificate/TP30530956" },
+      { "title": "Asynchronous Programming in JavaScript — 2024", "url": "https://testprovider.com/ua/search-certificate/TP39430812" },
+      { "title": "React Basic — 2024", "url": "https://testprovider.com/ua/search-certificate/TP42975109" },
+      { "title": "JavaScript Starter — 2023", "url": "https://testprovider.com/ua/search-certificate/TP65893870" },
+      { "title": "Landing Page Layout", "url": "https://testprovider.com/ua/search-certificate/TP09900344" },
+      { "title": "Bootstrap 5", "url": "https://testprovider.com/ua/search-certificate/TP08402163" }
     ],
     "languagesTitle": "Languages",
     "languages": [
-      "English — Intermediate High (B1+), certificate 2023",
+      "English — B2",
       "Ukrainian — Native"
     ],
     "degreeTitle": "Degree",
