@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+{{> head}}
+<body>
+{{> header}}
+
+  <main id="main">
+    <section class="hero hero-page" id="top">
+      <div class="container hero-inner">
+        <p class="eyebrow">{{t.hero.eyebrow}}</p>
+        <h1>{{t.hero.title}}</h1>
+        <p class="lead">{{t.hero.lead}}</p>
+        <ul class="case-nav" aria-label="{{t.hero.navLabel}}">
+          <li><a href="#product">{{t.product.nav}} <span>{{t.product.cases.length}}</span></a></li>
+          <li><a href="#fullstack">{{t.fullstack.nav}} <span>{{t.fullstack.cases.length}}</span></a></li>
+          <li><a href="#wordpress">{{t.wordpress.nav}} <span>{{t.wordpress.cases.length}}</span></a></li>
+          <li><a href="#approach">{{t.approach.nav}}</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="product">
+{{> case-section t.product}}
+    </section>
+
+    <section class="section" id="fullstack">
+{{> case-section t.fullstack}}
+    </section>
+
+    <section class="section section-alt" id="wordpress">
+{{> case-section t.wordpress}}
+    </section>
+
+    <section class="section" id="approach">
+      <div class="container">
+        <p class="section-label">{{t.approach.label}}</p>
+        <h2>{{t.approach.title}}</h2>
+        <div class="approach-grid">
+          {{#each t.approach.cards}}
+          <article class="approach-card">
+            <h3>{{title}}</h3>
+            <p>{{text}}</p>
+          </article>
+          {{/each}}
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-inner">
+        <p class="section-label">{{t.contact.label}}</p>
+        <h2>{{t.contact.title}}</h2>
+        <p class="lead">{{t.contact.lead}}</p>
+        <div class="hero-actions center">
+          <a href="mailto:{{data.email}}" class="btn">{{t.emailMe}}</a>
+          <a href="./" class="btn btn-ghost">{{t.contact.back}}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+{{> footer}}
+</body>
+</html>

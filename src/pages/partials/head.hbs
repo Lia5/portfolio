@@ -1,0 +1,22 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{t.meta.title}}</title>
+  <meta name="description" content="{{t.meta.description}}">
+  <meta name="author" content="{{t.name}}">
+  <link rel="canonical" href="{{url}}">
+  {{#each alternates}}
+  <link rel="alternate" hreflang="{{hreflang}}" href="{{url}}">
+  {{/each}}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{ogLocale}}">
+  <meta property="og:title" content="{{t.meta.ogTitle}}">
+  <meta property="og:description" content="{{t.meta.ogDescription}}">
+  <meta property="og:url" content="{{url}}">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23178556'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23ffffff'%3EOP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/src/styles/main.scss">
+</head>

@@ -1,0 +1,18 @@
+{
+  "email": "liaforweb@gmail.com",
+  "phone": "+380 93 742 42 75",
+  "phoneHref": "+380937424275",
+  "github": "https://github.com/Lia5",
+  "telegram": "https://t.me/liastochka",
+  "sites": [
+    { "domain": "wildpark-mv.de", "img": "wildpark-mv-de.webp", "region": "DE", "page": "home" },
+    { "domain": "genuss-ferien.de", "img": "genuss-ferien-de.webp", "region": "DE", "page": "home" },
+    { "domain": "schlosstorgelow.de", "img": "schlosstorgelow-de.webp", "region": "DE", "page": "home" },
+    { "domain": "sedulus.eu", "img": "sedulus-eu.webp", "region": "EU", "page": "home" },
+    { "domain": "silvermountainexpress.com", "img": "silvermountainexpress-com.webp", "region": "COM", "page": "home" },
+    { "domain": "rockymountainballetacademy.com", "img": "rockymountainballetacademy-com.webp", "region": "COM", "page": "schedule" },
+    { "domain": "calmerry.com", "img": "calmerry-com.webp", "region": "COM", "page": "home" },
+    { "domain": "aerispr.com", "img": "aerispr-com.webp", "region": "COM", "page": "home" },
+    { "domain": "cityloft.te.ua", "img": "cityloft-te-ua.webp", "region": "UA", "page": "home" }
+  ]
+}

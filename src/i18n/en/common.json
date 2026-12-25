@@ -1,0 +1,24 @@
+{
+  "name": "Olena Portna",
+  "skipLink": "Skip to content",
+  "logoLabel": "Olena Portna — home",
+  "menu": {
+    "label": "Main",
+    "open": "Open menu",
+    "close": "Close menu"
+  },
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "cases": "Case studies",
+    "ai": "AI workflows",
+    "contact": "Contact"
+  },
+  "langSwitch": "Language",
+  "caseResult": "Result",
+  "emailMe": "Email me",
+  "footer": {
+    "top": "Back to top ↑"
+  }
+}

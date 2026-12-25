@@ -1,0 +1,19 @@
+          <article class="case-card"{{#if id}} id="{{id}}"{{/if}}>
+            <p class="case-type">{{type}}</p>
+            <h3>{{title}}</h3>
+            <p>{{intro}}</p>
+            {{#if stats}}
+            <ul class="case-stats">
+              {{#each stats}}
+              <li><strong>{{value}}</strong><span>{{label}}</span></li>
+              {{/each}}
+            </ul>
+            {{/if}}
+            <ul class="case-list">
+              {{#each points}}
+              <li>{{this}}</li>
+              {{/each}}
+            </ul>
+            <p class="case-result"><span>{{@root.t.caseResult}}</span>{{result}}</p>
+            <ul class="tags tags-sm">{{#each tags}}<li>{{this}}</li>{{/each}}</ul>
+          </article>

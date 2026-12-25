@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "title": "Olena Portna — Frontend Developer (Vue 3, TypeScript, React)",
+    "description": "Olena Portna — Frontend Developer with 8+ years of experience in Vue 3, TypeScript, React and WordPress. Remote, available for teams in the US, Canada and Europe.",
+    "ogTitle": "Olena Portna — Frontend Developer",
+    "ogDescription": "8+ years building SPAs, reusable UI components and fast, accessible websites. Vue 3 · TypeScript · React · WordPress."
+  },
+  "hero": {
+    "eyebrow": "Open to remote roles · US, Canada &amp; Europe",
+    "title": "Hi, I'm Olena.<br><span class=\"accent\">Frontend Developer</span> building fast, reliable web interfaces.",
+    "lead": "8+ years turning Figma designs and product requirements into production-ready SPAs, reusable UI components and high-performing websites with <strong>Vue&nbsp;3</strong>, <strong>TypeScript</strong>, <strong>React</strong> and <strong>WordPress</strong>.",
+    "cta": "View my work",
+    "statsLabel": "Highlights",
+    "stats": [
+      { "value": "8+", "label": "years in web development" },
+      { "value": "3", "label": "SaaS products (Vue &amp; React)" },
+      { "value": "6+", "label": "WordPress sites for EU &amp; US clients" }
+    ]
+  },
+  "about": {
+    "label": "01 · About",
+    "title": "Product-minded frontend engineer",
+    "paragraphs": [
+      "I'm a Frontend Developer based in Ukraine, working fully remotely with international teams. I specialize in <strong>JavaScript, Vue&nbsp;3 (Composition API, Pinia)</strong> and <strong>TypeScript</strong>, and have spent several years building complex React/Redux interfaces for a large SaaS product.",
+      "Beyond application code, I build custom WordPress themes, Gutenberg blocks and plugins, take care of Core Web Vitals and accessibility, and set up CI/CD pipelines with GitHub Actions. I'm used to Agile/Scrum and Kanban, peer code reviews, task estimation and working closely with designers and QA."
+    ],
+    "facts": [
+      { "label": "Location", "value": "Ukraine · Remote (UTC+2)" },
+      { "label": "English", "value": "Intermediate High (B1+), certified" },
+      { "label": "Work style", "value": "Async-friendly, clear written communication" },
+      { "label": "Tools", "value": "Jira, Confluence, YouTrack, Notion, Trello" }
+    ]
+  },
+  "skills": {
+    "label": "02 · Skills",
+    "title": "What I work with",
+    "groups": [
+      {
+        "title": "Frontend",
+        "tags": ["JavaScript (ES6+)", "TypeScript", "Vue 3", "Composition API", "Pinia", "React", "Redux", "Redux Saga", "SPA", "REST API", "WebSockets"]
+      },
+      {
+        "title": "HTML &amp; CSS",
+        "tags": ["HTML5", "CSS3", "SCSS", "Tailwind CSS", "Flexbox / Grid", "Responsive design", "GSAP", "CSS animations", "Pixel-perfect"]
+      },
+      {
+        "title": "WordPress &amp; PHP",
+        "tags": ["PHP", "Custom themes &amp; plugins", "Gutenberg blocks", "ACF Pro", "WP_Query", "CPT &amp; taxonomies", "Multisite", "WPML", "Composer"]
+      },
+      {
+        "title": "Performance &amp; Quality",
+        "tags": ["Core Web Vitals", "Technical SEO", "Accessibility", "Refactoring", "Code reviews", "Security practices"]
+      },
+      {
+        "title": "Tooling &amp; DevOps",
+        "tags": ["Vite", "Webpack", "npm", "Git / Gitflow", "Docker", "Linux", "GitHub Actions", "CI/CD", "Coolify"]
+      },
+      {
+        "title": "Payments &amp; AI tooling",
+        "tags": ["Stripe", "Paddle", "PayPro", "Claude Code", "GitHub Copilot", "AI-assisted debugging"]
+      }
+    ]
+  },
+  "projects": {
+    "label": "03 · Selected work",
+    "title": "Products &amp; projects",
+    "alt": {
+      "home": "home page",
+      "schedule": "schedule page"
+    },
+    "items": [
+      {
+        "name": "PDFLiner",
+        "domain": "pdfliner.com",
+        "img": "pdfliner.webp",
+        "type": "SaaS product · React",
+        "text": "Online PDF editor. Built and maintained complex reusable UI components, async data flows with Redux Saga, and Stripe payments.",
+        "tags": ["React", "Redux Saga", "TypeScript", "Stripe", "Webpack"]
+      },
+      {
+        "name": "Jobliti",
+        "domain": "jobliti.com",
+        "img": "jobliti.webp",
+        "type": "SaaS product · Vue 3",
+        "text": "Frontend features and reusable Vue components; PayPro payment integration in a TypeScript + Vite codebase.",
+        "tags": ["Vue 3", "Pinia", "TypeScript", "PayPro", "Vite"]
+      },
+      {
+        "name": "Personalio",
+        "domain": "personalio.org",
+        "img": "personalio.webp",
+        "type": "SaaS product · Vue 3",
+        "text": "User interfaces and application functionality built with Vue 3 Composition API and Pinia; Paddle payment integration.",
+        "tags": ["Vue 3", "Pinia", "TypeScript", "Paddle", "Vite"]
+      }
+    ],
+    "wpTitle": "WordPress websites",
+    "wpText": "Custom themes, Gutenberg blocks and ACF templates for clients in Germany, the EU, the US and Ukraine.",
+    "githubTitle": "Open source &amp; learning projects",
+    "githubText": "Including a Vue 3 Todo App and other experiments."
+  },
+  "caseStudies": {
+    "label": "04 · Case studies",
+    "title": "Real problems and how I solved them",
+    "lead": "Fourteen cases from SaaS products and WordPress projects, each with the problem, what I did and the result. Six of them in short:",
+    "teasers": [
+      {
+        "id": "case-01",
+        "type": "Case 01 · Product frontend · Vue 3 + TypeScript",
+        "title": "Sales funnels: from copied pages to one typed config",
+        "text": "A new funnel is a config entry instead of a set of new pages: 11 funnels in one product, 16 in the other."
+      },
+      {
+        "id": "case-02",
+        "type": "Case 02 · Product frontend · Payments",
+        "title": "Prices and checkout that cannot disagree with the payment system",
+        "text": "Prices are read from PayPro Global and Paddle Billing, so pricing experiments no longer wait for a frontend release."
+      },
+      {
+        "id": "case-03",
+        "type": "Case 03 · Product frontend · Reliability",
+        "title": "Payment edge cases, where a bug costs real money",
+        "text": "A recovery chain before the checkout and alerts for the team: a customer no longer pays into a dead end."
+      },
+      {
+        "id": "case-05",
+        "type": "Case 05 · Product frontend · Component design",
+        "title": "A report system where each new report costs a fraction of the first",
+        "text": "The first report took 87 files and about 3,600 lines. The fifth took 4 files and about 560."
+      },
+      {
+        "id": "case-08",
+        "type": "Case 08 · Full-stack · Build system",
+        "title": "Frontend build migrated from Gulp to Webpack 5",
+        "text": "One build command for the whole frontend, modular JavaScript and fewer blocking resources."
+      },
+      {
+        "id": "case-11",
+        "type": "Case 11 · WordPress · CI/CD · Debugging",
+        "title": "The incident: a green deploy and a site without styles",
+        "text": "Traced to the root cause and closed as a whole class of error, with the fix documented for the next engineer."
+      }
+    ],
+    "more": "View all 14 case studies",
+    "moreNote": "Also inside: retention flows, an AI feature, IRS e-filing, a page cache, security hardening and accessibility."
+  },
+  "ai": {
+    "label": "05 · AI workflows",
+    "title": "Automating development with AI",
+    "lead": "I use <strong>Claude Code</strong> daily — AI agents, custom skills and MCP integrations — to automate development workflows and cut repetitive tasks. Three practical examples:",
+    "cases": [
+      {
+        "type": "Case 01 · WordPress plugin · MCP server",
+        "title": "Go-live audit plugin with a built-in AI agent",
+        "intro": "Every website the agency launched had to pass a long go-live checklist. I designed and built a standalone WordPress plugin that turns this checklist into a product for the whole team: it runs the checks itself, records every result, and lets an AI agent work through the list — and, when permitted, fix what fails.",
+        "stats": [
+          { "value": "45+", "label": "launch checks in one place" },
+          { "value": "10", "label": "MCP tools for the agent" },
+          { "value": "6", "label": "repair skills shipped inside" },
+          { "value": "13", "label": "releases in two months" }
+        ],
+        "points": [
+          "<strong>Covers the whole launch.</strong> Legal pages, SEO and schema.org markup, PageSpeed, security headers, accessibility, spam protection, Open Graph and favicon, the 404 page, redirects, cross-browser and device checks.",
+          "<strong>The plugin is its own MCP server.</strong> Claude Code or ChatGPT connects to the site, picks up the queued checks, runs them and writes each result back into its row — with a screenshot attached to the project task where a check needs proof.",
+          "<strong>Two modes, chosen by the admin.</strong> Analysis only, or “Allow fixes”: the agent then repairs what failed by following the skills bundled with the plugin (schema markup, OG image, 404 page, legal page template) and checks again.",
+          "<strong>Safe by design.</strong> Checks are strictly read-only, every change sits behind a separate confirmed action, each request needs a key over HTTPS, and no AI API key is stored on the site.",
+          "<strong>Maintained like a product.</strong> Installs on any site, updates itself from GitHub Releases, supports multisite, with CI linting on PHP 7.4 and 8.4 and one-command releases."
+        ],
+        "result": "Pre-launch QA takes significantly less time and far less manual verification, and every site goes live against the same documented standard.",
+        "tags": ["Claude Code", "MCP server", "Custom skills", "WordPress", "PHP", "GitHub Actions"]
+      },
+      {
+        "type": "Case 02 · Claude Code skill · CI/CD",
+        "title": "Auto-deploy to any customer hosting, set up by an AI skill",
+        "intro": "Many customer sites lived on shared hosting where the only deploy was a person with an SFTP client. I wrote a Claude Code skill that turns such a project into “a merge into production is the deploy”: built on the GitHub Actions runner, checked before the first byte is sent, and verified against the live site afterwards.",
+        "stats": [
+          { "value": "3", "label": "transports: SSH, SFTP, FTP" },
+          { "value": "3", "label": "pipeline stages: gate, deploy, verify" },
+          { "value": "10", "label": "guided setup steps" },
+          { "value": "0", "label": "secrets stored on the server" }
+        ],
+        "points": [
+          "<strong>Measures before it configures.</strong> The skill probes the host to choose the transport, confirms where WordPress actually lives, and tests how Apache treats <code>.htaccess</code> in each directory. When an account holds several installs, it stops and asks instead of guessing.",
+          "<strong>A three-stage pipeline.</strong> Gate builds the project and proves the build is complete. Deploy uploads in an order that keeps the site whole mid-transfer and saves the previous build as a rollback artifact. Verify proves which commit is live and that no PHP file is reachable by URL.",
+          "<strong>A state machine, not a wizard.</strong> It detects what already exists — a half-configured workflow, secrets under the wrong names, a site deployed by hand for a year — and closes only the gap.",
+          "<strong>Security built in.</strong> Host keys are pinned, secrets are scoped to the production environment, passwords never appear on a command line, and the server pulls nothing and runs no command.",
+          "<strong>A safe first run.</strong> The workflow file is generated from a template and validated, never written by hand, and a dry run lists exactly what will change before the first real deploy."
+        ],
+        "result": "Developers release by merging a pull request into production. Every project gets the same verified pipeline — on anything from full SSH to FTP-only hosting — which saves setup time and keeps releases consistent.",
+        "tags": ["Claude Code skills", "GitHub Actions", "CI/CD", "Shell", "SSH / SFTP / FTP", "WordPress"]
+      },
+      {
+        "type": "Case 03 · Scheduled workflow · Claude Code skill",
+        "title": "Weekly plugin updates that verify themselves",
+        "intro": "The agency maintained a large number of WordPress sites, and plugins installed through Composer go stale unless someone remembers to bump them. I built a scheduled GitHub Actions workflow — packaged as a Claude Code skill, so it can be installed in any project — that updates plugins on the dev branch every week and then proves the dev site still works.",
+        "stats": [
+          { "value": "3", "label": "update sources in one run" },
+          { "value": "1", "label": "pull request a week, auto-merged" },
+          { "value": "5", "label": "checks on dev after each update" },
+          { "value": "0", "label": "manual steps in a normal week" }
+        ],
+        "points": [
+          "<strong>Every source in one run.</strong> Composer packages — wordpress.org plugins, ACF Pro, WordPress core and our own custom plugins — plus premium plugins shipped as zips that Composer cannot see. For WPML I wrote an updater that reads the vendor feed, downloads each zip and verifies it before swapping it in.",
+          "<strong>One pull request a week.</strong> All updates land in a single PR with a table of what changed. It is merged automatically, and the merge triggers a deployment to the dev server through Coolify.",
+          "<strong>Verified after deploy.</strong> The workflow waits until dev runs the merged commit, clears the page cache, then checks the site as a visitor and as an administrator: no fatal errors and no pending database updates.",
+          "<strong>Fails loudly, never silently.</strong> A failed download is rolled back without holding back the other updates, and the run still ends red so someone hears about it. Major versions and the live site are never touched.",
+          "<strong>Installed by a skill.</strong> It measures the current state, installs the workflow from templates, writes every secret from one git-ignored file into a branch-restricted GitHub environment, and proves the setup with a first run. A status script reports any drift later."
+        ],
+        "result": "Plugins on dev — including our custom ones — stay current without anyone thinking about it, a breaking update is caught on dev right after the merge instead of on a live site, and the same setup is reused across projects.",
+        "tags": ["GitHub Actions", "Composer", "Node.js", "Shell", "Coolify", "Claude Code skills", "WordPress"]
+      }
+    ],
+    "summary": "I use AI not just to generate code, but to build reusable tools, automate workflows and improve the efficiency of the entire development process."
+  },
+  "education": {
+    "label": "06 · Education",
+    "title": "Learning never stops",
+    "certsTitle": "Certifications (ITVDN)",
+    "certs": [
+      "TypeScript — 2024",
+      "Asynchronous Programming in JavaScript — 2024",
+      "React Basic — 2024",
+      "JavaScript Starter — 2023",
+      "Landing Page Layout, Bootstrap 5"
+    ],
+    "languagesTitle": "Languages",
+    "languages": [
+      "English — Intermediate High (B1+), certificate 2023",
+      "Ukrainian — Native"
+    ],
+    "degreeTitle": "Degree",
+    "degree": "Master's in Economics, Accounting, Analysis &amp; Audit — National University of Shipbuilding, 2010"
+  },
+  "contact": {
+    "label": "07 · Contact",
+    "title": "Let's build something great together",
+    "lead": "I'm open to full-time remote positions and contract work with teams in the US, Canada and Europe. The fastest way to reach me is email.",
+    "email": "Email",
+    "phone": "Phone",
+    "timezone": "Time zone"
+  }
+}

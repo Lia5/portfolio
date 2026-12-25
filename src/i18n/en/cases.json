@@ -1,0 +1,341 @@
+{
+  "meta": {
+    "title": "Case studies — Olena Portna, Frontend Developer",
+    "description": "Fourteen case studies from SaaS products and WordPress projects: the problem, what I did and the result. Vue 3, TypeScript, React, payments, CI/CD, security and accessibility.",
+    "ogTitle": "Case studies — Olena Portna",
+    "ogDescription": "Real problems from SaaS products and WordPress projects, and how I solved them."
+  },
+  "hero": {
+    "eyebrow": "Case studies · 2022–2026",
+    "title": "Real problems, and <span class=\"accent\">how I solved them</span>",
+    "lead": "Fourteen cases from three SaaS products and a line of WordPress projects. Each one states the problem, what I did and what changed. The figures come from the repositories: files, lines, steps and measured server responses.",
+    "navLabel": "Sections on this page"
+  },
+  "product": {
+    "nav": "Product frontend",
+    "label": "01 · Product frontend",
+    "title": "Vue and React products with subscriptions",
+    "lead": "Funnels, paywalls, payments and account areas for B2C products, where a frontend mistake is measured in lost revenue.",
+    "cases": [
+      {
+        "id": "case-01",
+        "type": "Case 01 · Two B2C subscription products · Vue 3 + TypeScript",
+        "title": "Sales funnels: from copied pages to one typed config",
+        "intro": "Both products grow through themed marketing funnels. Each new funnel was made by copying four to six pages. By the ninth funnel one project held about a hundred nearly identical files, and every change to a shared block had to be repeated in each copy.",
+        "stats": [
+          { "value": "−18,000", "label": "lines of duplicated code removed in one product" },
+          { "value": "96", "label": "page files deleted" },
+          { "value": "244", "label": "lines for a new funnel, down from about 1,500" },
+          { "value": "3", "label": "funnels shipped in a single day" }
+        ],
+        "points": [
+          "<strong>One typed description of a funnel.</strong> I designed a funnel type and a single config that holds step URLs, the order of steps, texts, chart data, FAQ, reviews and the price type.",
+          "<strong>Shared pages read the config.</strong> The funnel is resolved from the URL. Differences between funnels — step order, optional steps, a shorter route for logged-in users — became data instead of code.",
+          "<strong>Migrated without stopping the product.</strong> One funnel at a time, while product tasks and A/B tests kept running in parallel; the old pages were deleted afterwards."
+        ],
+        "result": "A new funnel is a config entry instead of a set of new pages, and an edit to a shared block reaches every funnel at once: 11 in one product, 16 in the other.",
+        "tags": ["Vue 3", "TypeScript", "Pinia", "Vue Router", "Refactoring"]
+      },
+      {
+        "id": "case-02",
+        "type": "Case 02 · B2C subscription products · Payments",
+        "title": "Prices and checkout that cannot disagree with the payment system",
+        "intro": "Payment logic was copied into every paywall page, and prices were typed into the frontend as numbers. Every price change needed a release, and any mismatch meant a customer could see one amount and be charged another.",
+        "stats": [
+          { "value": "2", "label": "payment providers: PayPro Global and Paddle Billing" },
+          { "value": "3", "label": "price tiers driven by a timer" },
+          { "value": "4", "label": "composables instead of per-page copies" },
+          { "value": "0", "label": "frontend releases for a price change" }
+        ],
+        "points": [
+          "<strong>Prices come from the payment system.</strong> Price, duration and billing cycle are read from the provider's product. If a product is not found, the plan is hidden instead of being shown with a wrong price.",
+          "<strong>One checkout module for PayPro Global.</strong> I rewrote the embedded checkout as an independent module and moved the logic out of page copies into composables.",
+          "<strong>Inline checkout with Paddle Billing.</strong> A checkout embedded in the page, a tax preview for the visitor's country, a provider switch controlled from the backend, and a sandbox mode that turns itself on for test tokens.",
+          "<strong>Three-tier pricing.</strong> A discount with a countdown, an extra discount for visitors who closed the checkout, and the full price once the timer ends. The legal text under the button always states the amount that will actually be charged."
+        ],
+        "result": "Pricing experiments no longer wait for a frontend release, and the amount on the page is the amount the payment system sells.",
+        "tags": ["Vue 3", "TypeScript", "PayPro Global", "Paddle Billing", "Composables"]
+      },
+      {
+        "id": "case-03",
+        "type": "Case 03 · Subscription products · Reliability",
+        "title": "Payment edge cases, where a bug costs real money",
+        "intro": "The most expensive bugs are quiet ones: the payment succeeds, nothing looks broken, and a customer is left without what they paid for. I look for these paths on purpose.",
+        "stats": [
+          { "value": "3", "label": "recovery steps before a payment is blocked" },
+          { "value": "40", "label": "lines of code to close “paid, but no access”" },
+          { "value": "2", "label": "payment pages with a corrected wallet amount" }
+        ],
+        "points": [
+          "<strong>Paid, but no access.</strong> A visitor sometimes reached the checkout without a customer ID, so the payment could not be linked to an account. I added a recovery chain: application state, a local copy, a repeated backend request. Only if all three fail is the checkout blocked and the team alerted.",
+          "<strong>Wrong amount in Apple Pay and Google Pay.</strong> After a change of plan period or a promo code, the wallet button kept the old price. I traced it to the discount being recalculated only for the visible plan and fixed it on both payment pages.",
+          "<strong>Empty screen after payment.</strong> The report is generated asynchronously and was not ready when the customer arrived. I added waiting and error states, polling with a time limit and a retry.",
+          "<strong>Silent failures made loud.</strong> Missing data before the checkout now sends the team a notification with the reason."
+        ],
+        "result": "A customer no longer pays into a dead end, and when something does go wrong the team gets a signal with the cause.",
+        "tags": ["Vue 3", "JavaScript", "Apple Pay / Google Pay", "Async flows", "Error handling"]
+      },
+      {
+        "id": "case-04",
+        "type": "Case 04 · Subscription products · Retention",
+        "title": "Subscription cancellation as a flow, not a button",
+        "intro": "Cancelling was a single click. The product offered no alternative and never learned why people were leaving.",
+        "stats": [
+          { "value": "8", "label": "screens in the flow" },
+          { "value": "4", "label": "API endpoints integrated" },
+          { "value": "3", "label": "outcomes: pause, discount or cancel" },
+          { "value": "2", "label": "payment systems behind one survey: Stripe and FastSpring" }
+        ],
+        "points": [
+          "<strong>A multi-step flow.</strong> Reason, confirmation, an offer to pause, a discount offer, cancellation. Each action has its own error state with a retry.",
+          "<strong>The step lives in the URL.</strong> The back button, a page reload and a direct link all work.",
+          "<strong>Survey separated from billing.</strong> In another product I built retention modals that differ by plan type and moved the survey answers to their own validated API endpoint, so a cancellation no longer depends on whether the questionnaire was saved. The same logic serves both Stripe and FastSpring subscriptions."
+        ],
+        "result": "The product offers a pause and a discount before a customer leaves, and collects structured data on why they do.",
+        "tags": ["Vue 3", "TypeScript", "Laravel", "REST API", "Stripe", "FastSpring"]
+      },
+      {
+        "id": "case-05",
+        "type": "Case 05 · Two B2C subscription products · Component design",
+        "title": "A report system where each new report costs a fraction of the first",
+        "intro": "Test results were delivered as a file to download. The products needed interactive reports in the account area, with a different structure for every test type.",
+        "stats": [
+          { "value": "8", "label": "report types across two products" },
+          { "value": "25–30", "label": "reusable blocks in each library" },
+          { "value": "87 → 4", "label": "files: the first report against the fifth" },
+          { "value": "46", "label": "components with print styles" }
+        ],
+        "points": [
+          "<strong>A library of report blocks.</strong> Cards, level scales, charts, dashboards, quotes and progress indicators, with the report data typed in TypeScript.",
+          "<strong>A registry of report types.</strong> One entry defines the component, the menu and the rules for hiding empty sections.",
+          "<strong>Waiting states.</strong> Polling of the generation status with a timeout, a “report is being prepared” page and error handling.",
+          "<strong>Print with CSS only.</strong> A4 format, sizes in points, control of page breaks. Saving to PDF works through the browser, with no server-side generation."
+        ],
+        "result": "The first report took 87 files and about 3,600 lines. The fifth took 4 files and about 560.",
+        "tags": ["Vue 3", "TypeScript", "SCSS", "Print CSS", "SVG charts"]
+      },
+      {
+        "id": "case-06",
+        "type": "Case 06 · SaaS document editor · React · AI feature",
+        "title": "AI document actions in an online document editor",
+        "intro": "The editor's AI assistant could answer general questions about a form, but it did not work with the content of the user's own document.",
+        "stats": [
+          { "value": "5", "label": "AI commands, from summary to translation" },
+          { "value": "84", "label": "files in the main change" },
+          { "value": "2", "label": "applications sharing one chat" },
+          { "value": "40", "label": "pages: a limit handled in the UI" }
+        ],
+        "points": [
+          "<strong>Asynchronous document preparation.</strong> Status request, start of preparation, polling every three seconds, then the command is sent automatically. The interval is guaranteed to stop on success, error and exception.",
+          "<strong>Context attached once.</strong> The document joins the dialog a single time and later commands reuse it, which means fewer tokens per request.",
+          "<strong>Edge cases.</strong> A page limit, a retry that first removes the failed message from the history, and a mobile layout that reacts correctly to the on-screen keyboard.",
+          "<strong>Reuse instead of a copy.</strong> The same chat component was built into the tax forms application through a context flag that hides what is irrelevant there."
+        ],
+        "result": "A user gets a summary or the key points of a document in one click, and the feature became the base for further commands.",
+        "tags": ["React 18", "Redux Saga", "Reselect", "Visual Viewport API", "REST API"]
+      },
+      {
+        "id": "case-07",
+        "type": "Case 07 · SaaS document editor · React · Tax domain",
+        "title": "IRS 1099 e-filing: statuses and tax years a user can understand",
+        "intro": "After filing a form the user saw only whether it was rejected. In reality a form passes separate checks at the IRS and at state tax authorities, and the product supported a single tax year.",
+        "stats": [
+          { "value": "10", "label": "filing statuses in one config" },
+          { "value": "29", "label": "files touched by the status work" },
+          { "value": "1", "label": "entry to add a new status" }
+        ],
+        "points": [
+          "<strong>One source of truth for statuses.</strong> Icons, colours and labels come from a single config used by every screen. Rejection reasons are grouped by federal and state returns.",
+          "<strong>Multi-year product.</strong> A year switcher whose list is derived from backend data, with the full Redux and saga flow behind it.",
+          "<strong>A blocked button that explains itself.</strong> Filing is disabled until the IRS acceptance window opens, and the tooltip shows the reason and the date.",
+          "<strong>A mandatory step inside the product.</strong> Sending a copy of the form to the recipient became a single checkbox."
+        ],
+        "result": "A user sees the state of a filing in each jurisdiction and knows what to fix. Adding the next tax year needs no changes to the logic.",
+        "tags": ["React 18", "Redux Saga", "Reselect", "Domain modelling"]
+      }
+    ]
+  },
+  "fullstack": {
+    "nav": "Full-stack &amp; build",
+    "label": "02 · Full-stack &amp; build tooling",
+    "title": "From the API endpoint to the bundle",
+    "lead": "Work on a large SaaS product where a frontend task often continued into Laravel and into the build system.",
+    "cases": [
+      {
+        "id": "case-08",
+        "type": "Case 08 · SaaS product · Build system",
+        "title": "Frontend build migrated from Gulp to Webpack 5",
+        "intro": "Site styles and scripts were built by a Gulp pipeline, the React applications by Webpack. Two build systems, JavaScript glued together without modules, outdated dependencies, and third-party widgets slowing down the SEO landing pages that bring most of the traffic.",
+        "stats": [
+          { "value": "955", "label": "files in the migration commit" },
+          { "value": "2 → 1", "label": "build systems" },
+          { "value": "30+", "label": "modules moved to ES imports" },
+          { "value": "3", "label": "entry points after code splitting" }
+        ],
+        "points": [
+          "<strong>One Webpack config.</strong> Babel, Sass, minification, asset copying, critical CSS with PurgeCSS and environment variables, in the workspace the React applications already used.",
+          "<strong>Modules instead of concatenation.</strong> More than thirty scripts were converted to ES imports; the Gulp file and leftovers of an older bundler were removed.",
+          "<strong>I closed my own regressions.</strong> In the following weeks I found and fixed what the move had broken: modals, document tags, checkboxes.",
+          "<strong>Faster first screen.</strong> The bundle was split so that header search and navigation become interactive first; third-party widgets load after the page, and lazy loading was removed from first-screen images."
+        ],
+        "result": "One build command for the whole frontend, modular JavaScript, and fewer blocking resources on the highest-traffic pages.",
+        "tags": ["Webpack 5", "Gulp", "Babel", "PurgeCSS", "Core Web Vitals"]
+      },
+      {
+        "id": "case-09",
+        "type": "Case 09 · SaaS product · Laravel + React",
+        "title": "Two features delivered end to end, from UI to API",
+        "intro": "A document could be uploaded only from a computer or by a link, and the product could generate only one kind of form. Both gaps needed work on the backend as well as the interface.",
+        "stats": [
+          { "value": "2", "label": "cloud providers: Google Drive and Dropbox" },
+          { "value": "≈3,200", "label": "lines in the invoice generator" },
+          { "value": "56", "label": "files across React and Laravel" }
+        ],
+        "points": [
+          "<strong>Import from cloud storage.</strong> Laravel API endpoints with request validation and a download service that checks size and type; Google Picker and the Dropbox SDK on the frontend, with loading and error states.",
+          "<strong>Refactored on the second provider.</strong> When Dropbox was added I extracted the shared logic into its own service layer instead of duplicating it, so a third provider needs no rewrite.",
+          "<strong>Invoice generator.</strong> Dynamic line items, totals with tax and discount, logo upload with a preview, and a declarative description of fields and validation rules.",
+          "<strong>Standard mechanisms over custom ones.</strong> A hand-written validator was replaced with the framework's own request validation."
+        ],
+        "result": "Two new ways to bring a document into the editor, and a generator that grew from one form into an extensible builder.",
+        "tags": ["React", "Redux Saga", "PHP", "Laravel", "Google Picker", "Dropbox SDK"]
+      }
+    ]
+  },
+  "wordpress": {
+    "nav": "WordPress &amp; infrastructure",
+    "label": "03 · WordPress &amp; infrastructure",
+    "title": "Performance, security and delivery",
+    "lead": "Work on an agency WordPress starter and the client sites built from it, where one change reaches every new project. Three automation cases from the same line of work are on the <a href=\"./#ai\">main page</a>.",
+    "cases": [
+      {
+        "id": "case-10",
+        "type": "Case 10 · Agency starter · PHP · Performance",
+        "title": "A full-page cache that replaced a commercial plugin",
+        "intro": "The sites run in two environments, containers and ordinary shared hosting. The commercial cache plugin needed a licence, separate updates and configuration on every site. The team needed a cache that travels with the starter and works wherever there is PHP and a writable directory.",
+        "stats": [
+          { "value": "≈3,000", "label": "lines of PHP and documentation" },
+          { "value": "2", "label": "environments: containers and shared hosting" },
+          { "value": "0", "label": "paid cache licences left in the projects" }
+        ],
+        "points": [
+          "<strong>Guests only.</strong> Logged-in users, the cart, checkout, the account, search and any response that sets a cookie are always served live.",
+          "<strong>Aware of the shop.</strong> A stock change clears only that product's pages. A price change clears everything, because a stale price in a shop is a legal risk.",
+          "<strong>Built for load.</strong> Compressed entries, <code>ETag</code> and <code>304</code> responses, protection against a cache stampede, marketing parameters ignored in the cache key, and warm-up in small steps.",
+          "<strong>Safe to write to disk.</strong> File names come only from a hash, the store is unreachable over HTTP, and nothing written is ever executed."
+        ],
+        "result": "A cached page is served before the theme and plugins load. The paid dependency was removed from all projects, and the engine became a separate plugin for sites outside the starter.",
+        "tags": ["PHP 8", "WordPress", "WooCommerce", "WPML", "nginx", "Apache"]
+      },
+      {
+        "id": "case-11",
+        "type": "Case 11 · Client site · CI/CD · Debugging",
+        "title": "The incident: a green deploy and a site without styles",
+        "intro": "After a routine deploy the pipeline was green, yet the live site had lost its main stylesheet. The new CSS files were on the server and the old ones were gone, but the build manifest was still the previous one and pointed at files that no longer existed.",
+        "stats": [
+          { "value": "3", "label": "correct mechanisms that failed together" },
+          { "value": "15", "label": "lines in the fix" },
+          { "value": "1", "label": "new row in the team's failure table" }
+        ],
+        "points": [
+          "<strong>Git history.</strong> A step that restores file times took its paths from the log, which also names files deleted long ago. The freshly built manifest received the date of an old commit.",
+          "<strong>Hashed file names.</strong> Hashes have a fixed length, so the size of the manifest did not change between builds.",
+          "<strong>rsync.</strong> It compares size and time, saw a match and skipped the manifest, while faithfully deleting the CSS the old manifest referred to.",
+          "<strong>The fix and the record.</strong> File times are now restored only for files tracked at present. I wrote the cause into a code comment and into the deploy documentation."
+        ],
+        "result": "The whole class of error is closed: generated files are always uploaded. The next engineer with the same symptom will find the cause in the documentation.",
+        "tags": ["GitHub Actions", "rsync / SSH", "Git", "Vite", "Shell"]
+      },
+      {
+        "id": "case-12",
+        "type": "Case 12 · Client site · Security",
+        "title": "Hardening proven by measurement, not by assumption",
+        "intro": "During a security review I checked the project with real requests instead of reading the configuration and trusting it. Several protections that looked present turned out not to work.",
+        "stats": [
+          { "value": "200 → 403", "label": "response for PHP under the content directory" },
+          { "value": "5", "label": "gaps found by measuring" },
+          { "value": "1", "label": "request to re-check each protection" }
+        ],
+        "points": [
+          "<strong>What the requests showed.</strong> PHP files under the content directory were executed, a server returned PHP source as plain text for some paths, an existing upload rule was dead because of how the web server orders its rules, and the security headers depended on a variable that did not exist on the hosting.",
+          "<strong>Rules by extension, not by a list of paths.</strong> A newly mounted directory cannot become a new leak.",
+          "<strong>Every protection has a test.</strong> A canary file makes the upload rule checkable with a single request, and line endings are pinned so that a rule file is never silently ignored.",
+          "<strong>Development servers closed.</strong> All of them sit behind authentication, and a deploy fails if the password is not set instead of publishing the site without it."
+        ],
+        "result": "Each gap is closed and can be re-verified in seconds. The rules are written down for the team, with a table of things that look like security but are not.",
+        "tags": ["nginx", "Apache", "Traefik", "WordPress", "Security"]
+      },
+      {
+        "id": "case-13",
+        "type": "Case 13 · Client site · Accessibility",
+        "title": "Accessibility: audit, fixes and rules for the team",
+        "intro": "For the website of a public institution in Germany, accessibility is a requirement. Two automated checkers showed the typical problems: links acting as buttons, duplicated IDs, hidden elements still reachable by keyboard, and focus disappearing under the sticky header.",
+        "stats": [
+          { "value": "2", "label": "checkers: axe and IBM Accessibility Checker" },
+          { "value": "6", "label": "patterns in the team rules" },
+          { "value": "1", "label": "attribute that removes hidden content from tab order" }
+        ],
+        "points": [
+          "<strong>Right element for the job.</strong> Menu items that only open a submenu became buttons instead of links.",
+          "<strong>Hidden means hidden.</strong> Closed submenus, collapsed answers and popups get <code>inert</code>, so they leave both the accessibility tree and the tab order.",
+          "<strong>A root cause in CSS.</strong> Focus was covered by the header because the script wrote the header height on <code>body</code> while the scroll offset reads it on <code>html</code>. Custom properties are not inherited upwards, so a static fallback always applied.",
+          "<strong>Rules, not a one-off fix.</strong> I wrote six patterns with bad and good examples, and an interactive audit procedure the team can run."
+        ],
+        "result": "The checkers' findings are closed, and new blocks are written accessible from the start instead of being fixed after an audit.",
+        "tags": ["WCAG", "axe", "HTML", "CSS", "Vanilla JS"]
+      },
+      {
+        "id": "case-14",
+        "type": "Case 14 · Client site · WordPress core",
+        "title": "Three content problems solved at the level of WordPress core",
+        "intro": "A wildlife park website needed things that plugins do not give: page URLs that share a path with a taxonomy, time-dependent content on cached pages, and a map the client maintains alone.",
+        "stats": [],
+        "points": [
+          "<strong>Category pages that returned 404 from time to time.</strong> WordPress generated its own rule for the taxonomy, which intercepted the page's URL. Switching it off held only until some plugin rebuilt the rules. I filter the rules both when they are generated and when the saved set is read, and recognise the unwanted ones by what they query.",
+          "<strong>Opening hours behind a full-page cache.</strong> “Open today from 9:00” depends on the time, while the page is cached for hours. PHP renders the initial text and a small script recalculates it from the browser's time. Without JavaScript the correct server-side text is shown.",
+          "<strong>An interactive map the client edits.</strong> Pins positioned over an SVG, a shared set stored once and reused by blocks, and a hint with the cursor coordinates for administrators, so placing a pin needs no guessing.",
+          "<strong>Stable identifiers.</strong> Pins were linked by row index, so reordering rows broke blocks already placed. I generate permanent IDs on save and handle the copied-row case."
+        ],
+        "result": "Routing no longer depends on which plugin rebuilt the rules, the cache stays fully on, and the client manages the map without a developer.",
+        "tags": ["PHP 8", "WordPress", "Rewrite rules", "ACF Pro", "Vanilla JS"]
+      }
+    ]
+  },
+  "approach": {
+    "nav": "How I work",
+    "label": "04 · How I work",
+    "title": "What these cases have in common",
+    "cards": [
+      {
+        "title": "Configuration instead of copies",
+        "text": "Funnels, reports, form statuses, prices. When I see the same thing built for the third time, I replace the copies with one source of truth, and the next unit costs several times less."
+      },
+      {
+        "title": "The cause, not the symptom",
+        "text": "I read the framework's source and measure what the server really answers. The fix for a broken editor, a stuck manifest or a wrong wallet amount came from finding why, not from trying things."
+      },
+      {
+        "title": "Care where money moves",
+        "text": "Prices, checkout, discounts, cancellation. In these paths I add safeguards and alerts, because a quiet failure there is paid for by a customer."
+      },
+      {
+        "title": "Thinking about failure first",
+        "text": "What happens mid-deploy, when the report is not ready, when the timer ends, when a secret is empty in a scheduled run. I design the waiting, error and retry states together with the happy path."
+      },
+      {
+        "title": "Breadth when the task needs it",
+        "text": "Markup, Vue and React, a Laravel endpoint, a WordPress hook, a CI pipeline. I follow a problem to where it actually lives instead of stopping at the edge of the frontend."
+      },
+      {
+        "title": "Leaving things cleaner",
+        "text": "I remove dead code and losing A/B variants, close the regressions my own large changes cause, and write the rule down so that the same mistake is not made twice."
+      }
+    ]
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Have a problem like one of these?",
+    "lead": "I'm open to full-time remote positions and contract work with teams in the US, Canada and Europe.",
+    "back": "Back to the main page"
+  }
+}
