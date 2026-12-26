@@ -81,7 +81,7 @@
         <ul class="sites-grid">
           {{#each data.sites}}
           <li>
-            <a href="https://{{domain}}" target="_blank" rel="noopener">
+            <a href="https://{{domain}}{{#if path}}{{path}}{{/if}}" target="_blank" rel="noopener">
               <img src="/src/assets/img/sites/{{img}}" alt="{{domain}} — {{lookup @root.t.projects.alt page}}" width="960" height="600" loading="lazy" decoding="async">
               <span class="site-info"><span class="site-domain">{{domain}}</span><span class="site-region">{{region}}</span></span>
             </a>

@@ -10,7 +10,7 @@
     { "domain": "schlosstorgelow.de", "img": "schlosstorgelow-de.webp", "region": "DE", "page": "home" },
     { "domain": "sedulus.eu", "img": "sedulus-eu.webp", "region": "EU", "page": "home" },
     { "domain": "silvermountainexpress.com", "img": "silvermountainexpress-com.webp", "region": "COM", "page": "home" },
-    { "domain": "rockymountainballetacademy.com", "img": "rockymountainballetacademy-com.webp", "region": "COM", "page": "schedule" },
+    { "domain": "rockymountainballetacademy.com", "img": "rockymountainballetacademy-com.webp", "region": "COM", "page": "schedule", "path": "/schedule/" },
     { "domain": "calmerry.com", "img": "calmerry-com.webp", "region": "COM", "page": "home" },
     { "domain": "aerispr.com", "img": "aerispr-com.webp", "region": "COM", "page": "home" },
     { "domain": "cityloft.te.ua", "img": "cityloft-te-ua.webp", "region": "UA", "page": "home" }
