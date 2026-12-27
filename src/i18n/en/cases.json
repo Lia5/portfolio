@@ -269,7 +269,7 @@
         "id": "case-13",
         "type": "Case 13 · Client site · Accessibility",
         "title": "Accessibility: audit, fixes and rules for the team",
-        "intro": "For the website of a public institution in Germany, accessibility is a requirement. Two automated checkers showed the typical problems: links acting as buttons, duplicated IDs, hidden elements still reachable by keyboard, and focus disappearing under the sticky header.",
+        "intro": "For a German wildlife park website, accessibility is a requirement. Two automated checkers showed the typical problems: links acting as buttons, duplicated IDs, hidden elements still reachable by keyboard, and focus disappearing under the sticky header.",
         "stats": [
           { "value": "2", "label": "checkers: axe and IBM Accessibility Checker" },
           { "value": "6", "label": "patterns in the team rules" },
