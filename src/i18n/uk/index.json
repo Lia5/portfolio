@@ -97,7 +97,7 @@
     "wpTitle": "Сайти на WordPress",
     "wpText": "Власні теми, блоки Gutenberg і шаблони ACF для клієнтів із Німеччини, ЄС, США та України.",
     "githubTitle": "Open source і навчальні проєкти",
-    "githubText": "Зокрема Todo App на Vue 3 та інші експерименти."
+    "githubText": "Навчальний проєкт на Python — <strong>Course Planner</strong>: вебзастосунок на Streamlit і Pandas із тестами на Pytest та базою SQLite (<a href=\"https://courseplanner.streamlit.app/\" target=\"_blank\" rel=\"noopener\">демо</a> · <a href=\"https://github.com/Lia5/course_planner\" target=\"_blank\" rel=\"noopener\">вихідний код</a>). Також на GitHub — Todo App на Vue 3 (<a href=\"https://lia5-todo-vue3.netlify.app/\" target=\"_blank\" rel=\"noopener\">демо</a> · <a href=\"https://github.com/Lia5/2022-todo-vue3\" target=\"_blank\" rel=\"noopener\">вихідний код</a>) та інші експерименти."
   },
   "caseStudies": {
     "label": "04 · Кейси",

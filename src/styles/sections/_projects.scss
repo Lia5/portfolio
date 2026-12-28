@@ -103,6 +103,7 @@
 
   @include up(sm) { padding: 28px; }
 
+  > div { flex: 1 1 320px; }
   h3 { margin-bottom: 4px; }
   p { margin: 0; }
 }

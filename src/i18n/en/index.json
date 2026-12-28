@@ -97,7 +97,7 @@
     "wpTitle": "WordPress websites",
     "wpText": "Custom themes, Gutenberg blocks and ACF templates for clients in Germany, the EU, the US and Ukraine.",
     "githubTitle": "Open source &amp; learning projects",
-    "githubText": "Including a Vue 3 Todo App and other experiments."
+    "githubText": "A learning project in Python, <strong>Course Planner</strong>: a web app on Streamlit and Pandas with Pytest tests and an SQLite database (<a href=\"https://courseplanner.streamlit.app/\" target=\"_blank\" rel=\"noopener\">live demo</a> · <a href=\"https://github.com/Lia5/course_planner\" target=\"_blank\" rel=\"noopener\">source code</a>). Also on GitHub: a Vue 3 Todo App (<a href=\"https://lia5-todo-vue3.netlify.app/\" target=\"_blank\" rel=\"noopener\">live demo</a> · <a href=\"https://github.com/Lia5/2022-todo-vue3\" target=\"_blank\" rel=\"noopener\">source code</a>) and other experiments."
   },
   "caseStudies": {
     "label": "04 · Case studies",
