@@ -23,12 +23,12 @@ uk/                     the same entry points for Ukrainian
 plugins/i18n-pages.js   renders every page in every language (locales and pages are listed here)
 src/
   pages/                Handlebars templates: one .hbs per page, shared by all languages
-    partials/           head, header (with the language switcher), footer, case card
+    partials/           head, header (language switcher, theme toggle), footer, case card
   i18n/
     shared.json         language-neutral data: contacts, list of WordPress sites
     en/, uk/            texts: common.json + one file per page (index.json, cases.json)
   main.js               JS entry — wires up the modules below
-  js/                   nav, header, scroll-spy, reveal
+  js/                   nav, header, theme, scroll-spy, reveal
   assets/img/           screenshots (hashed and copied on build)
   styles/
     main.scss           SCSS entry — list of partials
@@ -55,6 +55,18 @@ Adding a section: markup in `src/pages/index.hbs`, texts in both `index.json` fi
 in `src/styles/sections/`, and one `@use` line in `main.scss`. Colors and sizes live in
 `src/styles/base/_tokens.scss`, breakpoints in `src/styles/abstracts/_breakpoints.scss`
 (`@include up(md) { … }`).
+
+## Themes
+
+The site is light by default. The toggle in the header switches to the dark theme, and the choice
+is saved in `localStorage`.
+
+- **Colors:** each one is declared once in `src/styles/base/_tokens.scss` as
+  `light-dark(<light>, <dark>)`. There is no separate block of dark or light overrides.
+- **Switching:** `src/js/theme.js` sets `data-theme` on `<html>`, which changes `color-scheme`.
+  A short inline script in `src/pages/partials/head.hbs` applies the saved theme before the first paint.
+- **New color:** add a `light-dark()` token and use it through `var(--name)`; do not write theme
+  colors directly in a partial.
 
 ## Deploy
 

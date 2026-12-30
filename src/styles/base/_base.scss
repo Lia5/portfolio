@@ -23,6 +23,9 @@ body {
   @include up(md) { font-size: 1.0625rem; }
 }
 
+// Keep the hidden attribute working on elements that set their own display.
+[hidden] { display: none !important; }
+
 img { max-width: 100%; display: block; }
 
 a {

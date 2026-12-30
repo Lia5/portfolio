@@ -43,16 +43,13 @@
 }
 
 .nav-toggle {
+  @include icon-button;
+  // On mobile the burger stays last, after the theme toggle.
+  order: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 40px;
-  height: 40px;
-  padding: 8px;
-  background: none;
-  border: 0;
-  cursor: pointer;
 
   span {
     display: block;
@@ -149,10 +146,37 @@
     a:not(.btn) { padding: 0; border: 0; }
     .btn { margin-top: 0; }
 
+    // Push the menu and the theme toggle to the right edge.
+    & { margin-left: auto; }
+
     .lang-switch {
       margin: 0 0 0 -8px;
 
       a { padding: 6px 10px; }
     }
   }
+}
+
+// Light / dark theme toggle. Hidden until src/js/theme.js enables it.
+.theme-toggle {
+  @include icon-button;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  border-radius: 10px;
+  transition: background-color .2s ease;
+
+  &:hover { background: var(--surface); }
+
+  svg { width: 20px; height: 20px; }
+
+  // The icon shows the theme the button switches to.
+  .icon-sun { display: none; }
+
+  [data-theme="dark"] & {
+    .icon-sun { display: block; }
+    .icon-moon { display: none; }
+  }
+
+  @include up(md) { margin-left: 12px; }
 }

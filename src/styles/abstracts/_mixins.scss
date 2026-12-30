@@ -43,3 +43,15 @@
     &::marker { color: var(--accent); }
   }
 }
+
+// Square icon-only button in the header (menu and theme toggles).
+@mixin icon-button($size: 40px) {
+  flex-shrink: 0;
+  width: $size;
+  height: $size;
+  padding: 8px;
+  background: none;
+  border: 0;
+  color: var(--text);
+  cursor: pointer;
+}

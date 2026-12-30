@@ -1,15 +1,20 @@
-// Design tokens as CSS custom properties (dark by default, light via system preference).
+// Design tokens as CSS custom properties.
+// Every colour is declared once as light-dark(<light>, <dark>): the browser picks
+// the value from `color-scheme`, so there is no second block of overrides.
 :root {
-  --bg: #0f1115;
-  --bg-alt: #151821;
-  --surface: #1b1f2a;
-  --surface-hover: #222737;
-  --border: #2a2f3d;
-  --text: #e8eaf0;
-  --muted: #9aa1b2;
-  --accent: #42b883;
-  --accent-2: #61dafb;
-  --accent-soft: rgba(66, 184, 131, 0.12);
+  // Light by default; the theme toggle switches to dark (see src/js/theme.js).
+  color-scheme: light;
+
+  --bg: light-dark(#fafbfc, #0f1115);
+  --bg-alt: light-dark(#f1f3f7, #151821);
+  --surface: light-dark(#ffffff, #1b1f2a);
+  --surface-hover: light-dark(#f6f8fb, #222737);
+  --border: light-dark(#e1e5ec, #2a2f3d);
+  --text: light-dark(#14171f, #e8eaf0);
+  --muted: light-dark(#5b6375, #9aa1b2);
+  --accent: light-dark(#1f9d68, #42b883);
+  --accent-2: light-dark(#0b84b5, #61dafb);
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
   --btn-bg: #178556;
   --btn-bg-hover: #10663f;
   --radius: 14px;
@@ -17,21 +22,7 @@
   --header-h: 68px;
   --font: "Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #fafbfc;
-    --bg-alt: #f1f3f7;
-    --surface: #ffffff;
-    --surface-hover: #f6f8fb;
-    --border: #e1e5ec;
-    --text: #14171f;
-    --muted: #5b6375;
-    --accent: #1f9d68;
-    --accent-2: #0b84b5;
-    --accent-soft: rgba(31, 157, 104, 0.1);
-    color-scheme: light;
-  }
-}
+// The visitor's choice, set on <html> by the theme toggle.
+:root[data-theme="dark"] { color-scheme: dark; }

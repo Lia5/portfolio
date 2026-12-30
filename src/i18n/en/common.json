@@ -16,6 +16,10 @@
     "contact": "Contact"
   },
   "langSwitch": "Language",
+  "theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
+  },
   "caseResult": "Result",
   "emailMe": "Email me",
   "footer": {
